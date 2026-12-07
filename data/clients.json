@@ -1,0 +1,221 @@
+{
+ "families": {
+  "aol": {
+   "display_order": 5,
+   "name": "AOL",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "apple-mail": {
+   "display_order": 1,
+   "name": "Apple Mail",
+   "platforms": [
+    "macos",
+    "ios"
+   ]
+  },
+  "fastmail": {
+   "display_order": 9,
+   "name": "Fastmail",
+   "platforms": [
+    "desktop-webmail"
+   ]
+  },
+  "free-fr": {
+   "display_order": 99,
+   "name": "Free.fr",
+   "platforms": []
+  },
+  "gmail": {
+   "display_order": 2,
+   "name": "Gmail",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android",
+    "mobile-webmail"
+   ]
+  },
+  "gmx": {
+   "display_order": 12,
+   "name": "GMX",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "hey": {
+   "display_order": 9,
+   "name": "HEY",
+   "platforms": [
+    "desktop-webmail"
+   ]
+  },
+  "ionos-1and1": {
+   "display_order": 12,
+   "name": "1&1",
+   "platforms": [
+    "desktop-webmail",
+    "android"
+   ]
+  },
+  "laposte": {
+   "display_order": 11,
+   "name": "LaPoste.net",
+   "platforms": [
+    "desktop-webmail"
+   ]
+  },
+  "mail-ru": {
+   "display_order": 12,
+   "name": "Mail.ru",
+   "platforms": [
+    "desktop-webmail"
+   ]
+  },
+  "orange": {
+   "display_order": 10,
+   "name": "Orange",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "outlook": {
+   "display_order": 3,
+   "name": "Outlook",
+   "platforms": [
+    "windows",
+    "windows-mail",
+    "macos",
+    "outlook-com",
+    "ios",
+    "android"
+   ]
+  },
+  "protonmail": {
+   "display_order": 8,
+   "name": "ProtonMail",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "rainloop": {
+   "display_order": 99,
+   "name": "RainLoop",
+   "platforms": []
+  },
+  "samsung-email": {
+   "display_order": 6,
+   "name": "Samsung Email",
+   "platforms": [
+    "android"
+   ]
+  },
+  "sfr": {
+   "display_order": 11,
+   "name": "SFR",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "t-online-de": {
+   "display_order": 99,
+   "name": "T-online.de",
+   "platforms": []
+  },
+  "thunderbird": {
+   "display_order": 7,
+   "name": "Mozilla Thunderbird",
+   "platforms": [
+    "macos",
+    "windows"
+   ]
+  },
+  "web-de": {
+   "display_order": 12,
+   "name": "WEB.DE",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  },
+  "wp-pl": {
+   "display_order": 12,
+   "name": "WP.pl",
+   "platforms": [
+    "desktop-webmail"
+   ]
+  },
+  "yahoo": {
+   "display_order": 4,
+   "name": "Yahoo! Mail",
+   "platforms": [
+    "desktop-webmail",
+    "ios",
+    "android"
+   ]
+  }
+ },
+ "nicenames": {
+  "category": {
+   "css": "CSS",
+   "html": "HTML",
+   "image": "Image formats",
+   "others": "Others"
+  },
+  "family": {
+   "aol": "AOL",
+   "apple-mail": "Apple Mail",
+   "fastmail": "Fastmail",
+   "free-fr": "Free.fr",
+   "gmail": "Gmail",
+   "gmx": "GMX",
+   "hey": "HEY",
+   "ionos-1and1": "1&1",
+   "laposte": "LaPoste.net",
+   "mail-ru": "Mail.ru",
+   "microsoft": "Microsoft",
+   "orange": "Orange",
+   "outlook": "Outlook",
+   "protonmail": "ProtonMail",
+   "rainloop": "RainLoop",
+   "samsung-email": "Samsung Email",
+   "sfr": "SFR",
+   "t-online-de": "T-online.de",
+   "thunderbird": "Mozilla Thunderbird",
+   "web-de": "WEB.DE",
+   "wp-pl": "WP.pl",
+   "yahoo": "Yahoo! Mail"
+  },
+  "platform": {
+   "android": "Android",
+   "desktop-app": "Desktop",
+   "desktop-webmail": "Desktop Webmail",
+   "ios": "iOS",
+   "macos": "macOS",
+   "mobile-webmail": "Mobile Webmail",
+   "outlook-com": "Outlook.com",
+   "webmail": "Webmail",
+   "windows": "Windows",
+   "windows-mail": "Windows Mail"
+  },
+  "support": {
+   "mitigated": "Partially supported",
+   "mixed": "Mixed support",
+   "supported": "Supported",
+   "unknown": "Support unknown",
+   "unsupported": "Not supported"
+  }
+ }
+}
