@@ -1,0 +1,338 @@
+{
+  "gmail": {
+    "name": "Gmail (web, iOS, Android, mobile web)",
+    "engine": "Server-side sanitiser rewrites your HTML/CSS: class names are prefixed, unsupported CSS is removed, and in some cases the whole <style> block or style attribute is dropped. The iOS/Android apps behave differently for Gmail accounts vs. non-Google accounts (Outlook.com, Yahoo, IMAP), often called GANGA: with non-Google accounts <style> is not supported at all.",
+    "checklist": [
+      {
+        "symptom": "Email cut off with '[Message clipped] View entire message'",
+        "cause": "HTML larger than ~102 KB (after ESP link tracking).",
+        "fix": "Minify, remove unused CSS, shorten tracking URLs, cut content.",
+        "detect": "gmail-clipping"
+      },
+      {
+        "symptom": "ALL styles from <style> are missing (layout looks unstyled, media queries ignored)",
+        "cause": "Gmail ignores the whole <style> block when it is larger than 16 KB (caniemail html-style#6) or sits inside <body> (html-style#1), and drops the whole block/attribute when it meets space-separated colour syntax like rgb(0 0 0 / .5) (css-rgb#3, css-rgba#2) or, in affected versions, a url() background image (css-background-image#6).",
+        "fix": "Keep <style> in <head>, < 16 KB, valid and simple; inline everything critical. Run autofix.py.",
+        "detect": "gmail-style-16kb"
+      },
+      {
+        "symptom": "Looks fine in Gmail web but unstyled in the Gmail app",
+        "cause": "The app is showing a non-Google account (Outlook/Yahoo/IMAP) where <style> is unsupported, so class-based styling and media queries vanish.",
+        "fix": "Inline all base styles (autofix.py --inline); make the desktop layout fluid enough to work on mobile without media queries.",
+        "detect": "gmail-non-google-accounts"
+      },
+      {
+        "symptom": "A single element loses all its inline styles",
+        "cause": "Something in that style attribute made Gmail drop the whole attribute: space-separated colour syntax, a CSS comment, or a url() background image (caniemail css-background-image#6).",
+        "fix": "Use hex colours, no comments in style=\"\", keep background images in background attributes + VML or check caniemail notes.",
+        "detect": "collateral"
+      },
+      {
+        "symptom": "Flex/grid layout collapses",
+        "cause": "display:flex works for Gmail accounts but flex-wrap, gap and grid have gaps in support; with non-Google accounts nothing from <style> applies.",
+        "fix": "Use tables / hybrid inline-block columns.",
+        "detect": "css-display-flex"
+      },
+      {
+        "symptom": "Custom font not shown",
+        "cause": "Gmail doesn't support @font-face/@import/<link> fonts (except Google Sans/Roboto available in the UI).",
+        "fix": "Provide a good system fallback stack.",
+        "detect": "css-at-font-face"
+      },
+      {
+        "symptom": "Colours inverted / logo invisible in dark mode (Gmail iOS/Android)",
+        "cause": "Gmail apps force dark mode by inverting colours (partial invert on Android, full invert on iOS); prefers-color-scheme is not supported, so you can't override it.",
+        "fix": "Transparent PNG logos with a light outline, avoid near-black text on images, test both themes.",
+        "detect": "dark-mode-unhandled"
+      },
+      {
+        "symptom": "Dates, addresses or phone numbers turn into blue links",
+        "cause": "Gmail auto-links detected data.",
+        "fix": "Wrap the text in a span/anchor with explicit colour and text-decoration, or insert zero-width non-joiners (&zwnj;).",
+        "detect": null
+      },
+      {
+        "symptom": "Images not shown / data: images missing",
+        "cause": "Gmail proxies images and strips base64 data: URIs; relative URLs never resolve.",
+        "fix": "Host images on absolute https:// URLs.",
+        "detect": "image-base64"
+      },
+      {
+        "symptom": "Hidden preheader or mobile-only content becomes visible",
+        "cause": "Selectors or display:none in <style> lost (GANGA) or attribute selectors rewritten.",
+        "fix": "Inline display:none; max-height:0; overflow:hidden; mso-hide:all on hidden blocks.",
+        "detect": null
+      },
+      {
+        "symptom": "Anchor (#) links do nothing on Gmail iOS",
+        "cause": "Local anchors are unsupported there (caniemail html-anchor-links#3).",
+        "fix": "Don't rely on in-email navigation.",
+        "detect": "html-anchor-links"
+      },
+      {
+        "symptom": "Small gaps under images",
+        "cause": "Images are inline by default; Gmail keeps the line-height gap.",
+        "fix": "style=\"display:block\" on images inside table cells.",
+        "detect": null
+      }
+    ]
+  },
+  "outlook": {
+    "name": "Outlook (classic Windows, Outlook.com / new Outlook, macOS, iOS, Android)",
+    "engine": "Classic Outlook for Windows 2007-2021/365 renders HTML with Microsoft Word: no CSS layout (float, position, flex, grid, max-width on div), padding only on table cells, no background images without VML, no border-radius without VML, web fonts ignored. Outlook.com and the new Outlook for Windows use a web engine but rewrite CSS (class names prefixed with x_, some properties stripped). Outlook iOS/Android and macOS are modern WebKit/Blink-based.",
+    "checklist": [
+      {
+        "symptom": "Layout stretches full width or columns stack/misalign in Outlook Windows",
+        "cause": "Word engine ignores width/max-width on <div>, display:inline-block/flex/grid, float.",
+        "fix": "Fixed-width tables, MSO ghost tables around hybrid columns (references/fixes.md#columns).",
+        "detect": "div-layout"
+      },
+      {
+        "symptom": "Huge images blowing out the layout",
+        "cause": "Outlook uses the image file's pixel size when there is no width attribute; CSS width on <img> is ignored.",
+        "fix": "Always set width=\"N\" (and height when known) attributes on <img>.",
+        "detect": "img-missing-width"
+      },
+      {
+        "symptom": "Background image / gradient missing",
+        "cause": "No CSS background images in the Word engine.",
+        "fix": "VML <v:rect><v:fill> inside <!--[if gte mso 9]> with xmlns:v on <html>; always set bgcolor.",
+        "detect": "css-background-image"
+      },
+      {
+        "symptom": "Buttons are square / padding ignored / only text is clickable",
+        "cause": "No border-radius; padding on <a> is ignored (padding only on table cells).",
+        "fix": "Bulletproof button: padding on the <td>, or VML <v:roundrect> (references/fixes.md#buttons).",
+        "detect": "css-padding"
+      },
+      {
+        "symptom": "Text renders in Times New Roman",
+        "cause": "First font in the stack is a web font; Outlook gives up on the whole stack.",
+        "fix": "MSO-only font override or wrap web font CSS in <!--[if !mso]><!-->.",
+        "detect": "outlook-webfont-fallback"
+      },
+      {
+        "symptom": "Extra spacing / tall lines / 1px lines between cells",
+        "cause": "Default table cellspacing, line-height quirks, border-collapse rendering.",
+        "fix": "cellpadding=0 cellspacing=0 border=0, border-collapse:collapse, mso-table-lspace/rspace:0pt, mso-line-height-rule:exactly.",
+        "detect": "table-reset"
+      },
+      {
+        "symptom": "Layout broken only on high-DPI Windows machines",
+        "cause": "120/144 DPI scaling scales some dimensions (px in attributes) but not others.",
+        "fix": "Add OfficeDocumentSettings PixelsPerInch 96 and xmlns:o; use width attributes consistently.",
+        "detect": "outlook-dpi-scaling"
+      },
+      {
+        "symptom": "VML button/background not drawn",
+        "cause": "Missing xmlns:v / xmlns:o on <html>, or VML outside conditional comments, or wrong dimensions.",
+        "fix": "Declare namespaces; wrap VML in <!--[if gte mso 9]>…<![endif]-->.",
+        "detect": "vml-namespace"
+      },
+      {
+        "symptom": "Hidden mobile content shows in Outlook",
+        "cause": "display:none doesn't inherit to nested tables in Word engine.",
+        "fix": "mso-hide:all and/or <!--[if !mso]><!--> wrappers.",
+        "detect": "display-none-no-mso-hide"
+      },
+      {
+        "symptom": "Media queries / responsive styles ignored (desktop Outlook)",
+        "cause": "Word engine has no @media support.",
+        "fix": "Expected: build desktop-first; Outlook shows the desktop layout.",
+        "detect": "css-at-media"
+      },
+      {
+        "symptom": "Outlook.com / new Outlook strips some selectors",
+        "cause": "Classes become x_class, attribute selectors and some pseudo-classes rewritten; nested media queries removed.",
+        "fix": "Use plain class selectors, no nested @media, inline critical styles.",
+        "detect": "css-selector-attribute"
+      },
+      {
+        "symptom": "Dark mode turns backgrounds dark and text light unexpectedly",
+        "cause": "Outlook.com, new Outlook and Outlook apps apply partial/full colour inversion; Outlook Windows 365 inverts too.",
+        "fix": "Design for inversion; Outlook.com supports [data-ogsc]/[data-ogsb] attribute hooks for overrides (enhancement).",
+        "detect": "dark-mode-unhandled"
+      },
+      {
+        "symptom": "Images blocked by default",
+        "cause": "Outlook desktop blocks external images until the user allows them.",
+        "fix": "Meaningful alt text, live text for key messages, bgcolor fallbacks.",
+        "detect": "img-missing-alt"
+      },
+      {
+        "symptom": "Animated GIF stuck on first frame",
+        "cause": "Outlook 2007-2016 shows only the first frame.",
+        "fix": "Put the key message on frame 1.",
+        "detect": "image-gif"
+      },
+      {
+        "symptom": "Long emails: VML or content missing near the bottom / page-break gaps",
+        "cause": "Word engine page breaks (~1800px) can split tables; VML isn't drawn below ~32,000px (email-bugs #166).",
+        "fix": "Split very long tables into several stacked tables; keep emails reasonably short.",
+        "detect": null
+      }
+    ]
+  },
+  "apple-mail": {
+    "name": "Apple Mail (macOS, iOS)",
+    "engine": "WebKit. The most capable mainstream client: supports <style>, media queries, web fonts, dark mode media queries, CSS animations, video.",
+    "checklist": [
+      {
+        "symptom": "Layout shrunk or text resized on iPhone",
+        "cause": "iOS reformats emails it thinks aren't mobile-friendly; auto text size adjustment.",
+        "fix": "<meta name=\"x-apple-disable-message-reformatting\">, viewport meta, -webkit-text-size-adjust:100%.",
+        "detect": "apple-reformatting"
+      },
+      {
+        "symptom": "Dates/addresses/phone numbers become blue links",
+        "cause": "Data detectors.",
+        "fix": "a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }",
+        "detect": null
+      },
+      {
+        "symptom": "Dark mode changes colours",
+        "cause": "Apple Mail applies dark mode when the email allows it (color-scheme meta / supported-color-schemes) and otherwise may invert plain designs.",
+        "fix": "Declare <meta name=\"color-scheme\" content=\"light dark\"> and provide @media (prefers-color-scheme: dark) styles, or force light only with care.",
+        "detect": "dark-mode-unhandled"
+      },
+      {
+        "symptom": "Inline SVG not visible on macOS",
+        "cause": "Buggy: requires a background on <body> (caniemail html-svg#1).",
+        "fix": "Use PNG instead.",
+        "detect": "html-svg"
+      },
+      {
+        "symptom": "Video won't play on iOS",
+        "cause": "Requires controls attribute; autoplay unsupported (caniemail html-video).",
+        "fix": "Use a GIF or poster image + link.",
+        "detect": "html-video"
+      }
+    ]
+  },
+  "yahoo": {
+    "name": "Yahoo Mail (web, iOS, Android)",
+    "engine": "Server-side sanitiser. Supports <style> and simple media queries (screen, min/max-width, min/max-height only), strips many modern properties; mobile apps remove the first <head>.",
+    "checklist": [
+      {
+        "symptom": "Mobile styles / classes ignored in Yahoo iOS/Android app",
+        "cause": "The app removes the first <head>, so its <style> is lost (caniemail html-style#3).",
+        "fix": "Inline base styles; optionally add an empty <head></head> before the real head.",
+        "detect": "yahoo-first-head"
+      },
+      {
+        "symptom": "Media query ignored",
+        "cause": "Only screen/min-width/max-width/min-height/max-height supported; prefers-color-scheme turned into @media ().",
+        "fix": "Keep media queries simple; dark mode can't be targeted.",
+        "detect": "css-at-media"
+      },
+      {
+        "symptom": "rem sizes / flex gaps / CSS variables ignored",
+        "cause": "rem unit, gap, CSS variables and calc() unsupported.",
+        "fix": "px values, padding on cells, literal values.",
+        "detect": "css-unit-rem"
+      },
+      {
+        "symptom": "Background shorthand with multiple layers broken",
+        "cause": "Commas removed from multi-value backgrounds.",
+        "fix": "Single background, longhand properties.",
+        "detect": "css-background"
+      },
+      {
+        "symptom": "aria-label / role stripped",
+        "cause": "Yahoo removes aria-* (role works on <table> only).",
+        "fix": "Don't rely on ARIA for meaning; use visible text.",
+        "detect": "html-aria-label"
+      },
+      {
+        "symptom": "Anchor links open yahoo.com in a new window (iOS) or do nothing (Android)",
+        "cause": "Local anchors unsupported/buggy.",
+        "fix": "Avoid in-email anchors.",
+        "detect": "html-anchor-links"
+      }
+    ]
+  },
+  "aol": {
+    "name": "AOL Mail",
+    "engine": "Same platform as Yahoo Mail; same restrictions.",
+    "checklist": [
+      {
+        "symptom": "Same as Yahoo",
+        "cause": "Shared Yahoo backend.",
+        "fix": "Follow the Yahoo checklist.",
+        "detect": null
+      }
+    ]
+  },
+  "samsung-email": {
+    "name": "Samsung Email (Android)",
+    "engine": "Android WebView; generally capable, but behaviour differs for Hotmail/Outlook accounts (CSS support reduced).",
+    "checklist": [
+      {
+        "symptom": "Styles/media queries missing for Outlook.com accounts",
+        "cause": "Several features are not supported with Hotmail/Outlook accounts (caniemail notes).",
+        "fix": "Inline base styles; desktop-first fluid layout.",
+        "detect": "css-at-media"
+      },
+      {
+        "symptom": "@import fonts not loading",
+        "cause": "@import unsupported.",
+        "fix": "Use @font-face or system fonts.",
+        "detect": "css-at-import"
+      },
+      {
+        "symptom": "Anchor links do nothing",
+        "cause": "Local anchors buggy.",
+        "fix": "Avoid.",
+        "detect": "html-anchor-links"
+      }
+    ]
+  },
+  "protonmail": {
+    "name": "Proton Mail",
+    "engine": "Strict sanitiser with Content Security Policy: no remote fonts, no video playback, forms removed, some selectors unsupported.",
+    "checklist": [
+      {
+        "symptom": "Form or interactive section missing",
+        "cause": "<form> and its entire content is removed.",
+        "fix": "Link to a web page.",
+        "detect": "html-form"
+      },
+      {
+        "symptom": "Remote images blocked",
+        "cause": "Privacy settings block remote content by default.",
+        "fix": "Alt text and live text.",
+        "detect": "img-missing-alt"
+      }
+    ]
+  },
+  "thunderbird": {
+    "name": "Mozilla Thunderbird",
+    "engine": "Gecko; good CSS support, but no @import and limited media query support.",
+    "checklist": [
+      {
+        "symptom": "Media queries ignored",
+        "cause": "Desktop client; viewport doesn't change.",
+        "fix": "Desktop-first design.",
+        "detect": "css-at-media"
+      }
+    ]
+  },
+  "_regional": {
+    "name": "Regional webmails (GMX, WEB.DE, 1&1/IONOS, Orange, SFR, LaPoste, Free, T-Online, Mail.ru, WP.pl)",
+    "engine": "Mostly server-side sanitisers with conservative CSS whitelists; several strip modern CSS (border-radius, flex, gradients, CSS variables) and some rewrite form inputs into <noinput>.",
+    "checklist": [
+      {
+        "symptom": "Modern CSS ignored (flex, gradients, border-radius, rgba)",
+        "cause": "Conservative sanitisers (GMX/WEB.DE/Orange share engines).",
+        "fix": "Same table-based, hex-colour, px-unit approach that works for classic Outlook.",
+        "detect": null
+      },
+      {
+        "symptom": "Whole CSS rule or style attribute missing",
+        "cause": "Some (Orange, Mail.ru) remove the entire rule/attribute when they meet a CSS comment or unsupported value.",
+        "fix": "Strip CSS comments; avoid exotic values.",
+        "detect": "collateral"
+      }
+    ]
+  }
+}

@@ -27,7 +27,9 @@
   "free-fr": {
    "display_order": 99,
    "name": "Free.fr",
-   "platforms": []
+   "platforms": [
+    "desktop-webmail"
+   ]
   },
   "gmail": {
    "display_order": 2,
@@ -67,7 +69,9 @@
    "display_order": 11,
    "name": "LaPoste.net",
    "platforms": [
-    "desktop-webmail"
+    "desktop-webmail",
+    "ios",
+    "android"
    ]
   },
   "mail-ru": {
@@ -110,7 +114,9 @@
   "rainloop": {
    "display_order": 99,
    "name": "RainLoop",
-   "platforms": []
+   "platforms": [
+    "desktop-webmail"
+   ]
   },
   "samsung-email": {
    "display_order": 6,
@@ -131,7 +137,9 @@
   "t-online-de": {
    "display_order": 99,
    "name": "T-online.de",
-   "platforms": []
+   "platforms": [
+    "desktop-webmail"
+   ]
   },
   "thunderbird": {
    "display_order": 7,

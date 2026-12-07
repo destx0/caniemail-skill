@@ -1,0 +1,554 @@
+{
+ "css-display-flex": {
+  "fix": "Lay out with nested <table role=\"presentation\">; for side-by-side columns use inline-block columns wrapped in MSO ghost tables (references/fixes.md#columns).",
+  "recipe": "columns"
+ },
+ "css-display-grid": {
+  "fix": "Use tables / hybrid inline-block columns with MSO ghost tables (references/fixes.md#columns).",
+  "recipe": "columns"
+ },
+ "css-flex-wrap": {
+  "fix": "Hybrid/fluid columns: display:inline-block divs with width:100%;max-width:Npx inside an MSO ghost table wrap naturally (references/fixes.md#columns).",
+  "recipe": "columns"
+ },
+ "css-flex-direction": {
+  "fix": "Stack with table rows; for mobile stacking use inline-block columns (references/fixes.md#columns).",
+  "recipe": "columns"
+ },
+ "css-gap": {
+  "fix": "Use padding on <td> or cellspacing, or spacer cells (references/fixes.md#spacing).",
+  "recipe": "spacing"
+ },
+ "css-justify-content": {
+  "fix": "Use align=\"center|left|right\" on <td>/<table> and text-align.",
+  "recipe": "columns"
+ },
+ "css-align-items": {
+  "fix": "Use valign=\"top|middle|bottom\" on <td>.",
+  "recipe": "columns"
+ },
+ "css-float": {
+  "fix": "Use table cells with align/valign, or inline-block hybrid columns (references/fixes.md#columns).",
+  "recipe": "columns"
+ },
+ "css-position": {
+  "fix": "Remove positioning. For text over an image use a background image on a <td> plus VML for Outlook (references/fixes.md#background-images).",
+  "recipe": "background-images"
+ },
+ "css-left-right-top-bottom": {
+  "fix": "Remove offsets; use table structure and padding.",
+  "recipe": "spacing"
+ },
+ "css-z-index": {
+  "fix": "Remove; layering is not reliable in email. Use background images on cells.",
+  "recipe": "background-images"
+ },
+ "css-inset": {
+  "fix": "Remove; use table structure and padding.",
+  "recipe": "spacing"
+ },
+ "css-margin": {
+  "fix": "Prefer padding on <td> for spacing; avoid negative and auto margins (use align=\"center\" on tables instead of margin:auto).",
+  "recipe": "spacing"
+ },
+ "css-padding": {
+  "fix": "Put padding on <td>/<th>, not on <div>/<p>/<a> (Outlook only pads table cells). For buttons see references/fixes.md#buttons.",
+  "recipe": "spacing"
+ },
+ "css-width": {
+  "fix": "Set widths on <table>/<td> and as width attributes on <img>; Outlook ignores CSS width on div/p/span/img.",
+  "recipe": "columns"
+ },
+ "css-height": {
+  "fix": "Set height on <td> (attribute + style) or use line-height/padding; Outlook ignores height on div/p/span.",
+  "recipe": "spacing"
+ },
+ "css-max-width": {
+  "fix": "max-width is ignored on <table> in Apple Mail iOS and only honoured on <table> in classic Outlook: put max-width on a <div style=\"max-width:600px;margin:0 auto\"> wrapping a width:100% table, plus an MSO ghost table width=600 (references/fixes.md#container).",
+  "recipe": "container"
+ },
+ "css-min-width": {
+  "fix": "Use fixed widths on table cells; add MSO ghost table for Outlook.",
+  "recipe": "container"
+ },
+ "css-background-image": {
+  "fix": "Keep a background-color/bgcolor fallback and add a VML <v:rect><v:fill type=\"frame\"> for classic Outlook (references/fixes.md#background-images). Gmail: quote the URL and keep it on the element, not in <style>.",
+  "recipe": "background-images"
+ },
+ "css-background": {
+  "fix": "Split shorthand into background-color + background-image/size/position longhands (single values, no '/ size' shorthand); add bgcolor attribute.",
+  "recipe": "background-images"
+ },
+ "css-background-size": {
+  "fix": "Size the image to the container instead; VML uses aspect/size attributes in Outlook.",
+  "recipe": "background-images"
+ },
+ "css-linear-gradient": {
+  "fix": "Always declare a solid background-color first; use VML <v:fill type=\"gradient\"> for Outlook if the gradient matters.",
+  "recipe": "background-images"
+ },
+ "css-radial-gradient": {
+  "fix": "Solid background-color fallback, or a background image.",
+  "recipe": "background-images"
+ },
+ "css-conic-gradient": {
+  "fix": "Use a background image with a solid colour fallback.",
+  "recipe": "background-images"
+ },
+ "css-border-radius": {
+  "fix": "Fine as enhancement (square in classic Outlook). For rounded buttons in Outlook use VML <v:roundrect> (references/fixes.md#buttons).",
+  "recipe": "buttons"
+ },
+ "css-box-shadow": {
+  "fix": "Decorative only; design so it looks fine without. Use borders if separation is needed.",
+  "recipe": null
+ },
+ "css-text-shadow": {
+  "fix": "Decorative only; ensure contrast without it.",
+  "recipe": null
+ },
+ "css-opacity": {
+  "fix": "Pre-blend colours to solid hex values instead of opacity.",
+  "recipe": null
+ },
+ "css-rgba": {
+  "fix": "Use solid hex colours (pre-blended); if you keep rgba() put a hex declaration before it, and never use the space-separated syntax (Gmail drops the whole <style>). autofix.py --colors does this.",
+  "recipe": "colors"
+ },
+ "css-rgb": {
+  "fix": "Use hex colours; never the space-separated rgb(0 0 0) syntax (Gmail drops the whole style). autofix.py --colors converts.",
+  "recipe": "colors"
+ },
+ "css-modern-color": {
+  "fix": "Convert oklch/lab/lch to hex (autofix.py --colors).",
+  "recipe": "colors"
+ },
+ "css-variables": {
+  "fix": "Resolve variables to literal values at build time (autofix.py --vars).",
+  "recipe": null
+ },
+ "css-unit-calc": {
+  "fix": "Precompute values (autofix.py evaluates simple same-unit calc()); otherwise use fixed px or % widths.",
+  "recipe": null
+ },
+ "css-function-clamp": {
+  "fix": "Use a fixed px value plus a media query override.",
+  "recipe": null
+ },
+ "css-function-min": {
+  "fix": "Use a fixed value plus max-width / media query.",
+  "recipe": null
+ },
+ "css-function-max": {
+  "fix": "Use a fixed value plus min-width / media query.",
+  "recipe": null
+ },
+ "css-function-light-dark": {
+  "fix": "Use @media (prefers-color-scheme: dark) overrides instead (as enhancement).",
+  "recipe": "dark-mode"
+ },
+ "css-unit-rem": {
+  "fix": "Use px (autofix.py --units converts rem at 16px).",
+  "recipe": null
+ },
+ "css-unit-vh": {
+  "fix": "Use px or %.",
+  "recipe": null
+ },
+ "css-unit-vw": {
+  "fix": "Use % widths or px.",
+  "recipe": null
+ },
+ "css-unit-vmin": {
+  "fix": "Use px or %.",
+  "recipe": null
+ },
+ "css-unit-vmax": {
+  "fix": "Use px or %.",
+  "recipe": null
+ },
+ "css-unit-ch": {
+  "fix": "Use px.",
+  "recipe": null
+ },
+ "css-at-font-face": {
+  "fix": "OK as enhancement: wrap in <!--[if !mso]><!-->…<!--<![endif]--> and give every font-family a system fallback stack; add an MSO font override (references/fixes.md#fonts).",
+  "recipe": "fonts"
+ },
+ "css-at-import": {
+  "fix": "Prefer @font-face or <link> inside <!--[if !mso]><!--> with system fallbacks; never rely on @import for layout CSS.",
+  "recipe": "fonts"
+ },
+ "html-link": {
+  "fix": "Only for web fonts, wrapped in <!--[if !mso]><!-->; never for layout CSS (put CSS in <style> + inline).",
+  "recipe": "fonts"
+ },
+ "css-at-media": {
+  "fix": "Build desktop-first so the email works without media queries (Outlook classic, Gmail non-Google accounts); keep media queries simple min/max-width, not nested, not height-based.",
+  "recipe": "responsive"
+ },
+ "css-at-media-prefers-color-scheme": {
+  "fix": "Enhancement only. Design for automatic inversion (references/fixes.md#dark-mode).",
+  "recipe": "dark-mode"
+ },
+ "html-meta-color-scheme": {
+  "fix": "Enhancement only (Apple Mail). Don't rely on it to prevent inversion in Gmail/Outlook.",
+  "recipe": "dark-mode"
+ },
+ "css-color-scheme": {
+  "fix": "Enhancement only; most clients ignore it.",
+  "recipe": "dark-mode"
+ },
+ "css-pseudo-class-hover": {
+  "fix": "Hover is a bonus only; the default state must look complete.",
+  "recipe": null
+ },
+ "css-pseudo-class-checked": {
+  "fix": "Interactive (checkbox hack) content must have a full non-interactive fallback shown by default; hide the interactive version with display:none + mso-hide:all and reveal via supported @media/:checked.",
+  "recipe": null
+ },
+ "css-pseudo-element-before": {
+  "fix": "Put the content in the HTML.",
+  "recipe": null
+ },
+ "css-pseudo-element-after": {
+  "fix": "Put the content in the HTML.",
+  "recipe": null
+ },
+ "css-selector-adjacent-sibling": {
+  "fix": "Use classes on each element instead of sibling combinators; inline critical styles.",
+  "recipe": null
+ },
+ "css-selector-general-sibling": {
+  "fix": "Use classes on each element; inline critical styles.",
+  "recipe": null
+ },
+ "css-selector-attribute": {
+  "fix": "Use class selectors; attribute selectors are partially supported (and rewritten by Outlook.com/Gmail).",
+  "recipe": null
+ },
+ "css-pseudo-class-has": {
+  "fix": "Use explicit classes instead of :has().",
+  "recipe": null
+ },
+ "css-pseudo-class-not": {
+  "fix": "Use explicit classes instead of :not().",
+  "recipe": null
+ },
+ "css-nesting": {
+  "fix": "Flatten nested CSS rules before sending.",
+  "recipe": null
+ },
+ "css-display": {
+  "fix": "Stick to block / inline-block / table-cell / none; Outlook classic has limited display support.",
+  "recipe": "columns"
+ },
+ "css-display-none": {
+  "fix": "Add mso-hide:all alongside display:none, and wrap hidden content in <!--[if !mso]><!-->…<!--<![endif]--> when it contains tables.",
+  "recipe": "responsive"
+ },
+ "css-overflow": {
+  "fix": "Avoid relying on overflow:hidden; size content to fit.",
+  "recipe": null
+ },
+ "css-object-fit": {
+  "fix": "Crop images to the right aspect ratio before sending.",
+  "recipe": null
+ },
+ "css-aspect-ratio": {
+  "fix": "Use explicit width/height or pre-cropped images.",
+  "recipe": null
+ },
+ "css-transform": {
+  "fix": "Avoid; rotate/scale images in the asset itself.",
+  "recipe": null
+ },
+ "css-animation": {
+  "fix": "Use an animated GIF (first frame must stand alone for Outlook classic).",
+  "recipe": null
+ },
+ "css-transition": {
+  "fix": "Decorative only.",
+  "recipe": null
+ },
+ "css-column-count": {
+  "fix": "Use table columns.",
+  "recipe": "columns"
+ },
+ "css-column-layout-properties": {
+  "fix": "Use table columns.",
+  "recipe": "columns"
+ },
+ "css-white-space": {
+  "fix": "Use &nbsp; for non-breaking text where needed.",
+  "recipe": null
+ },
+ "css-text-overflow": {
+  "fix": "Shorten text at source.",
+  "recipe": null
+ },
+ "css-sytem-ui": {
+  "fix": "Use an explicit stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif.",
+  "recipe": "fonts"
+ },
+ "css-list-style": {
+  "fix": "Use plain <ul>/<ol> with margin/padding resets, or tables with bullet characters for pixel control; never list-style-image.",
+  "recipe": "lists"
+ },
+ "html-lists": {
+  "fix": "Lists work but indentation differs (Outlook). For exact control use tables with '&bull;' cells.",
+  "recipe": "lists"
+ },
+ "html-svg": {
+  "fix": "Use PNG (2x resolution, scaled with the width attribute).",
+  "recipe": "images"
+ },
+ "image-svg": {
+  "fix": "Use PNG/JPG; SVG files fail in Outlook (macOS) and are converted/blocked elsewhere.",
+  "recipe": "images"
+ },
+ "image-webp": {
+  "fix": "Use JPG/PNG (classic Outlook and Outlook macOS can't show WebP).",
+  "recipe": "images"
+ },
+ "image-avif": {
+  "fix": "Use JPG/PNG.",
+  "recipe": "images"
+ },
+ "image-heif": {
+  "fix": "Use JPG/PNG.",
+  "recipe": "images"
+ },
+ "image-tiff": {
+  "fix": "Use JPG/PNG.",
+  "recipe": "images"
+ },
+ "image-bmp": {
+  "fix": "Use JPG/PNG.",
+  "recipe": "images"
+ },
+ "image-hdr": {
+  "fix": "Use JPG/PNG.",
+  "recipe": "images"
+ },
+ "image-apng": {
+  "fix": "Use an animated GIF.",
+  "recipe": "images"
+ },
+ "image-mp4": {
+  "fix": "Use an animated GIF or a linked poster image with a play button.",
+  "recipe": "images"
+ },
+ "image-base64": {
+  "fix": "Host images on https:// URLs (Gmail strips data: images).",
+  "recipe": "images"
+ },
+ "image-gif": {
+  "fix": "GIFs are fine; classic Outlook only shows the first frame, so make it meaningful.",
+  "recipe": "images"
+ },
+ "html-picture": {
+  "fix": "Use a single <img> with a width attribute.",
+  "recipe": "images"
+ },
+ "html-srcset": {
+  "fix": "Use a single 2x image scaled down with the width attribute.",
+  "recipe": "images"
+ },
+ "html-video": {
+  "fix": "Use an animated GIF or a poster image linking to the video.",
+  "recipe": "images"
+ },
+ "html-audio": {
+  "fix": "Link to the audio on a web page.",
+  "recipe": null
+ },
+ "html-form": {
+  "fix": "Link to a web form/landing page. Forms don't submit in many clients.",
+  "recipe": null
+ },
+ "html-input-text": {
+  "fix": "Link to a web form.",
+  "recipe": null
+ },
+ "html-input-checkbox": {
+  "fix": "Only for progressive interactive content with a full fallback (see css-pseudo-class-checked).",
+  "recipe": null
+ },
+ "html-input-radio": {
+  "fix": "Only for progressive interactive content with a full fallback.",
+  "recipe": null
+ },
+ "html-input-submit": {
+  "fix": "Use a link styled as a bulletproof button (references/fixes.md#buttons).",
+  "recipe": "buttons"
+ },
+ "html-button-submit": {
+  "fix": "Use a link styled as a bulletproof button (references/fixes.md#buttons).",
+  "recipe": "buttons"
+ },
+ "html-button-reset": {
+  "fix": "Use a link styled as a bulletproof button.",
+  "recipe": "buttons"
+ },
+ "html-select": {
+  "fix": "Link to a web page.",
+  "recipe": null
+ },
+ "html-textarea": {
+  "fix": "Link to a web page.",
+  "recipe": null
+ },
+ "html-semantics": {
+  "fix": "Use <div>/<table>/<td> with role attributes instead of <section>/<header>/<footer>/<nav>/<main>/<article>.",
+  "recipe": null
+ },
+ "html-anchor-links": {
+  "fix": "Avoid in-email anchor navigation (broken in Gmail iOS, Yahoo mobile, Samsung). Link to a web version instead.",
+  "recipe": null
+ },
+ "html-body": {
+  "fix": "Put background colour/width on a 100%-width wrapper <table> (bgcolor + style) instead of <body>; several clients replace <body> with a <div>.",
+  "recipe": "container"
+ },
+ "html-doctype": {
+  "fix": "Keep <!DOCTYPE html>, but don't depend on standards-mode differences (Outlook ignores it).",
+  "recipe": null
+ },
+ "html-style": {
+  "fix": "Keep <style> in <head>, under 16 KB, and inline all critical styles.",
+  "recipe": null
+ },
+ "html-background": {
+  "fix": "OK, but pair with bgcolor and VML for Outlook.",
+  "recipe": "background-images"
+ },
+ "html-dialog": {
+  "fix": "Not usable in email.",
+  "recipe": null
+ },
+ "html-popover": {
+  "fix": "Not usable in email.",
+  "recipe": null
+ },
+ "html-object": {
+  "fix": "Not usable in email.",
+  "recipe": null
+ },
+ "html-marquee": {
+  "fix": "Use an animated GIF.",
+  "recipe": null
+ },
+ "html-image-maps": {
+  "fix": "Slice the image into separately linked <img> cells.",
+  "recipe": "images"
+ },
+ "html-aria-label": {
+  "fix": "Fine to keep for accessibility; ensure visible text also conveys meaning.",
+  "recipe": null
+ },
+ "css-important": {
+  "fix": "Write ' !important' in lowercase with a space before it; don't rely on it inline in Outlook.",
+  "recipe": null
+ },
+ "css-comments": {
+  "fix": "Remove CSS comments (autofix.py strips them); never inside style=\"\" attributes.",
+  "recipe": null
+ },
+ "css-line-height": {
+  "fix": "Use px line-height with mso-line-height-rule:exactly.",
+  "recipe": null
+ },
+ "css-font-size": {
+  "fix": "Use px font sizes.",
+  "recipe": null
+ },
+ "css-font-weight": {
+  "fix": "Use 400/700 (or normal/bold); Outlook maps <600 to normal, >=600 to bold.",
+  "recipe": "fonts"
+ },
+ "css-letter-spacing": {
+  "fix": "Fine as enhancement; Outlook may ignore it.",
+  "recipe": null
+ },
+ "css-text-decoration": {
+  "fix": "Use simple 'underline'/'none'; set colours on the link itself.",
+  "recipe": null
+ },
+ "css-border": {
+  "fix": "Use solid borders with px widths; for dashed/dotted expect Outlook differences.",
+  "recipe": null
+ },
+ "css-border-collapse": {
+  "fix": "Use border-collapse:collapse on layout tables plus mso-table-lspace/rspace:0pt.",
+  "recipe": null
+ },
+ "css-border-spacing": {
+  "fix": "Use cellspacing attribute.",
+  "recipe": "spacing"
+ },
+ "css-vertical-align": {
+  "fix": "Also set valign attribute on <td>.",
+  "recipe": null
+ },
+ "css-text-align": {
+  "fix": "Also set align attribute on <td>/<table>.",
+  "recipe": null
+ },
+ "css-direction": {
+  "fix": "Also set dir attribute on <html>, tables and cells for RTL.",
+  "recipe": null
+ },
+ "html-dir": {
+  "fix": "Set dir on <html> and on each <table>/<td> for RTL emails.",
+  "recipe": null
+ },
+ "css-scroll-snap": {
+  "fix": "Avoid; carousels need full fallbacks.",
+  "recipe": null
+ },
+ "css-backdrop-filter": {
+  "fix": "Decorative only.",
+  "recipe": null
+ },
+ "css-filter": {
+  "fix": "Apply effects to the image asset.",
+  "recipe": null
+ },
+ "css-mix-blend-mode": {
+  "fix": "Apply effects to the image asset.",
+  "recipe": null
+ },
+ "css-background-blend-mode": {
+  "fix": "Apply effects to the image asset.",
+  "recipe": null
+ },
+ "css-mask-image": {
+  "fix": "Apply masks to the image asset.",
+  "recipe": null
+ },
+ "css-clip-path": {
+  "fix": "Crop the image asset.",
+  "recipe": null
+ },
+ "css-shape-outside": {
+  "fix": "Avoid.",
+  "recipe": null
+ },
+ "css-writing-mode": {
+  "fix": "Avoid; use images for vertical text.",
+  "recipe": null
+ },
+ "css-intrinsic-size": {
+  "fix": "Use explicit px/% widths.",
+  "recipe": null
+ },
+ "amp": {
+  "fix": "AMP needs registration and a full HTML fallback part; never rely on it.",
+  "recipe": null
+ },
+ "bimi": {
+  "fix": "Needs DMARC enforcement + VMC/CMC certificate; logo display is best-effort per provider.",
+  "recipe": null
+ }
+}

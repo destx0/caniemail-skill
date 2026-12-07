@@ -1,90 +1,109 @@
 ---
 name: caniemail
-description: Email-client support data for HTML and CSS (the full caniemail.com dataset, 300+ features × 40+ clients), with a CLI that gives use / fallback / avoid verdicts and audits email HTML. Use this whenever someone is writing, reviewing, debugging or converting an HTML email (newsletter, transactional or marketing template, MJML / React Email / Maizzle / Foundation output, email signature), or asks whether a CSS property, HTML element, attribute, media query, selector, unit or image format works in Gmail, Outlook, Apple Mail, Yahoo, Samsung Email or other mail clients. Also use it for "why does my email look broken in Outlook / Gmail", dark mode in email, web fonts in email, responsive email layout, AMP or BIMI questions, and any "can I use X in email" question, even when caniemail is not named. Prefer it over answering from memory, because support changes and the notes hold the real caveats.
+description: Make HTML emails render correctly in every email client (Gmail, Outlook incl. classic Windows/Word, Apple Mail, Yahoo, AOL, Samsung, Proton, GMX…) using the full caniemail.com support dataset plus scripts that lint, diagnose and auto-fix emails. Use this whenever an agent writes, edits, reviews or debugs an HTML or MJML email (newsletter, transactional, marketing template, signature), before sending or committing one, when someone asks whether a CSS property / HTML element / media query / image format works in email, or reports that an email "looks broken", "is unstyled", "ignores my CSS" or "looks different" in a specific client such as Gmail or Outlook, including dark mode, web fonts, buttons, backgrounds, responsive layout and Gmail clipping. Prefer it over memory: client support changes and the notes hold the real caveats.
 ---
 
-# Can I email…
+# Can I email: maximum-compatibility email toolkit
 
-This skill bundles the full data from [caniemail.com](https://www.caniemail.com) ([github.com/hteumeuleu/caniemail](https://github.com/hteumeuleu/caniemail), MIT). It covers support tables for 308 HTML/CSS/image features across Gmail, Outlook, Apple Mail, Yahoo, Samsung Email, AOL, ProtonMail, Fastmail, Thunderbird, GMX, WEB.DE, Orange, SFR, LaPoste, Mail.ru, HEY and more. Use it to give grounded answers on **which properties to use, which need a fallback, and which to avoid** in HTML email.
+Goal: **the email works everywhere**, including classic Outlook for Windows (Word engine) and Gmail apps
+with non-Google accounts. This skill bundles caniemail.com's full data (308 features × 48 client/platforms,
+every note, the test emails), the hteumeuleu/email-bugs tracker (154 known client bugs) and curated per-client
+guides. Four stdlib-Python scripts (no installs; MJML needs the `mjml` CLI or `npx`) turn this into answers.
 
-Email rendering is unlike the web. Classic Outlook for Windows renders with Microsoft Word, Gmail rewrites your CSS, and Yahoo strips things. Memory of "what works" goes stale fast and misses partial-support details. Look the feature up with the bundled data instead of guessing, and cite the specific clients and notes in your answer.
+Run scripts from this skill's directory (`S=<skill dir>`): `python3 $S/scripts/<script> …`. All accept `--json`.
 
-## The tool
-
-All commands run with the system Python (stdlib only). Run them from the skill directory:
-
-```bash
-S=<this skill's directory>            # e.g. ~/.claude/skills/caniemail
-python3 $S/scripts/caniemail.py verdict gap display:flex "<video>" @font-face   # quick verdicts, worst first
-python3 $S/scripts/caniemail.py show position              # full per-client table + notes + history
-python3 $S/scripts/caniemail.py search dark mode           # find feature slugs by name/keyword
-python3 $S/scripts/caniemail.py audit email.html --notes   # scan an email's HTML/CSS, flag risky features
-python3 $S/scripts/caniemail.py tiers --category css --tier avoid   # browse everything by verdict
-python3 $S/scripts/caniemail.py client gmail/ios           # what a specific client fails / half-supports
-python3 $S/scripts/caniemail.py clients                    # client keys and platforms
-```
-
-Features can be named loosely: a slug (`css-display-flex`), a title (`display:flex`), a property (`gap`), a tag (`<video>` or `video`), an at-rule (`@media`) or a pseudo-class (`:hover`). If a name is ambiguous, the tool lists candidates. Use `search` and retry.
-
-**Who you're targeting changes the answer.** Verdicts default to the high-market-share "key" clients: Apple Mail (iOS, macOS), Gmail (web, iOS, Android), Outlook (classic Windows, Outlook.com, macOS, iOS, Android), Yahoo (web, iOS, Android) and Samsung Email. If the user names an audience, pass it with `--clients`. Examples: `--clients apple-mail,gmail` for a consumer iPhone-heavy list, `--clients key,gmx,web-de` for a German audience, `--clients all` for everything. An internal email for a company that runs on Outlook is a very different target from a newsletter to iPhone users.
-
-## Reading a verdict
-
-| Verdict | Meaning | What to tell the user |
-|---|---|---|
-| **SAFE** | Supported in every targeted client | Use it. |
-| **USE, CHECK NOTES** | Nothing fails outright, but some client only partially supports it | Usually fine. Read the `#n` notes, because they hold the catch (e.g. "padding only on table cells in Outlook"). |
-| **NEEDS OUTLOOK FALLBACK** | Works everywhere except classic Outlook for Windows (Word engine) | Use it with an Outlook fallback (MSO conditional comment, VML or table equivalent), or accept the degraded look there. |
-| **PROGRESSIVE ENHANCEMENT ONLY** | Most targets support it, some don't | Only if the email still reads and works without it. |
-| **AVOID** | Fails in a large part of the audience | Use the conventional alternative (below). |
-| **UNKNOWN** | No test data for the targeted clients | Say so. Don't guess. |
-
-How the data works, so you can explain it accurately:
-
-- Each client/platform lists tested versions. The **latest listed version** is the current state. `show` prints "(was X in vY)" when support changed, which is useful for "it used to work".
-- Codes: `y` supported, `a` partial, `n` not supported, `u` unknown. `#n` points to a note on that feature. Always read the notes before calling something supported or not, because many "partial" entries are really "broken in a specific way".
-- **"Not supported with non Google accounts"** in Gmail notes means Gmail apps showing a non-Gmail account (Outlook.com, Yahoo, IMAP) through the Gmail app (often called GANGA). In those apps `<style>` is dropped, so only inline styles survive.
-- "caniemail est. N%" is caniemail.com's own *Estimated support*: the share of all listed client/platforms supporting it, not market-share weighted. Lean on the verdict and the named clients more than this number.
-- "Outlook Windows (classic)" is Outlook 2007–2021/365 desktop on the Word engine. The *new* Outlook for Windows and Outlook.com share the web engine, so use `outlook/outlook-com` as its proxy.
-- Data reflects caniemail's tests as of the bundled snapshot (see `last tested` in `show`). For anything business-critical, recommend a real render test (Litmus, Email on Acid, testi@).
-
-## Workflow
-
-**"Can I use X in email?"**: run `verdict X --notes`, or `show X` for the full table. Answer with the verdict, the specific clients that fail or partially support it, the relevant notes, and the alternative if it's risky. Give the caniemail URL from `show` so they can see the page.
-
-**Writing a new email**: before choosing a technique (layout, buttons, backgrounds, fonts, dark mode, interactivity), run `verdict` on the candidates, prefer SAFE / CHECK-NOTES ones, and put fallbacks in for the rest. After writing it, run `audit` on the output and fix or justify every AVOID and PROGRESSIVE hit.
-
-**Reviewing / debugging an existing email**: run `audit file.html --notes` (use `-` to read stdin). It detects tags, attributes, inline and `<style>` CSS (properties, values, functions, units, at-rules, media features, pseudo-classes, combinators), image formats and links. It skips code inside `<!--[if mso]>` blocks because that is Outlook-only by design. Report the problems worst-first, each with the affected clients and a concrete fix. The audit matches patterns rather than fully parsing CSS. Treat a hit as "this feature is used here" and confirm by eye when it matters. For "it breaks in client Y", also run `client Y` to see everything Y doesn't support.
-
-**Broad questions** ("what CSS is safe in email?", "what should I avoid?"): read `references/support-tiers.md`, a generated table of every feature grouped by verdict for the key clients. Or run `tiers` with `--category` / `--tier` / `--clients`.
-
-## Conventional alternatives
-
-When something lands in AVOID or PROGRESSIVE, these are the standard replacements. Verify each with `verdict`, which is cheap.
-
-| Instead of | Use |
+| Task | Command |
 |---|---|
-| `display:flex` / `grid`, `gap`, `float` for layout | Nested `<table role="presentation">` with `cellpadding`/`cellspacing`/`width`/`align`/`valign`. For responsive multi-column, inline-block "hybrid/fluid" columns with MSO ghost tables for Outlook. |
-| `position`, `top/left`, `z-index`, overlays | Table layout. For text over an image, use a background image on a `<td>` plus VML for Outlook. |
-| `margin` for spacing | `padding` on `<td>` (Outlook only pads table cells), or spacer rows. |
-| `background-image` / gradients | `background-color` (or the `bgcolor` attribute) as the base, then the image or gradient as enhancement, with VML `<v:rect>/<v:fill>` for classic Outlook. |
-| `border-radius` buttons | Bulletproof buttons: padded `<a>` in a `<td>`, plus a VML `<v:roundrect>` for Outlook if corners matter. |
-| `@font-face`, `@import`, `<link>` fonts | Web font plus a robust system font stack. Assume fallback fonts in Gmail, Outlook and Yahoo. Outlook may need `mso-font-alt` or an MSO-only font-family. |
-| CSS variables, `calc()`, `clamp()/min()/max()` | Literal values. Precompute at build time. |
-| `rem`, `vw/vh` units | `px` (and `%` for widths). |
-| `<svg>` inline, `<picture>`, `srcset`, WebP/AVIF | `<img>` with PNG / JPG / GIF and explicit `width`. Serve 2× images scaled down via the `width` attribute. |
-| `<video>`, `<audio>` | Animated GIF or a linked poster image with a play button. |
-| `<form>`, `<input>`, `<button>` | Link out to a web page. Treat interactive (checkbox-hack) emails as progressive with a full fallback. |
-| `prefers-color-scheme`, `color-scheme` meta | Design to survive forced dark-mode inversion (transparent PNG logos with outlines, no pure-black-on-white assumptions). Use the media query only as enhancement for Apple Mail and others. |
-| `::before/::after`, `:hover`, `:has()`, sibling selectors | Real markup in the HTML. Treat hover effects as nice-to-have only. |
-| `<style>` alone for critical styles | **Inline the critical styles.** Gmail with non-Google accounts drops `<style>`, as do some webmails. Use `<style>` for media queries and enhancements. |
-| `<body>` styling | Put backgrounds and widths on a full-width wrapper `<table>` or `<div>`. Several clients replace `<body>`. |
-| `<base>` / anchors (`#id`) | Absolute URLs. Anchor jumps are unreliable in Gmail iOS, Yahoo and Samsung. |
+| Gate an email before send/commit | `lint.py email.html` (or `.mjml`) → exit 0 = pass, 1 = errors |
+| "Why does it break in Gmail/Outlook/…?" | `diagnose.py email.html --client gmail [--symptom "…"]` |
+| Fix what can be fixed automatically | `autofix.py email.html -o email.fixed.html` |
+| "Can I use X in email?" | `caniemail.py verdict X --notes` / `caniemail.py show X` |
+| What does client Y not support? | `caniemail.py client gmail` / `diagnose.py --client gmail` |
+| Known bugs for a client | `caniemail.py bugs <words> --client outlook` |
+
+## Agent workflow: writing or changing an email
+
+1. **Write it with safe patterns.** Tables for layout, inline styles, hex colours, px units, JPG/PNG/GIF,
+   absolute https URLs. Copy from `references/fixes.md` (container, hybrid columns, bulletproof buttons, VML
+   backgrounds, fonts, dark mode, boilerplate). For MJML, read `references/mjml.md`.
+2. **Auto-fix:** `autofix.py email.html --in-place` (or `-o`). It converts colours, including the space-separated
+   `rgb(0 0 0 / .5)` syntax that makes Gmail drop the whole `<style>`. It also converts rem→px, resolves CSS
+   variables and simple `calc()`, strips CSS comments, inlines `<style>` rules (keeping `@media`/`:hover`) and adds
+   the charset/viewport/Apple/Office-DPI head boilerplate and `xmlns:v/o`. It adds `width` attributes to images
+   and `mso-hide:all` / `mso-line-height-rule`. Its output is idempotent and leaves MSO comments untouched.
+   Add `--tables` to reset layout tables.
+3. **Lint:** `lint.py email.html --json`. Fix every `error` by hand using each issue's `fix` and
+   `references/fixes.md`, then re-run until exit code 0. Review `warning`s and fix them unless they're intentional
+   enhancements (e.g. `border-radius` square in Outlook is fine). Silence a deliberate one with
+   `<!-- caniemail-ignore: css-border-radius -->` or `--ignore`, and say why.
+4. Report what changed and any remaining warnings honestly. Recommend a real render test (Litmus / Email on Acid)
+   for important sends: this is static analysis, not rendering.
+
+## Agent workflow: "it's broken in <client>"
+
+Run `diagnose.py email.html --client <client> --symptom "<what the user sees>"`. It shows **only that client's**
+problems: what breaks, with the caniemail note explaining why and the fix. It adds the client's engine summary,
+a symptom → cause → fix checklist ranked by your symptom (items already found in the markup are marked
+DETECTED) and matching known bugs from email-bugs. Fix the DETECTED causes first. If nothing in the markup
+explains it, walk the checklist (runtime causes such as dark-mode inversion, image blocking, Gmail
+clipping after ESP tracking, auto-linking). Deeper per-client reading: `references/clients/<client>.md` (full
+unsupported-feature table, collateral-damage notes, bug list).
+
+Client names: `gmail`, `gmail-ios`, `gmail-android`, `outlook` (all), `outlook-windows`/`outlook-classic`,
+`outlook.com`/`new-outlook`, `outlook-mac`, `apple-mail`/`iphone`, `yahoo`, `aol`, `samsung`, `proton`, `gmx`,
+`web.de`, `orange`, `sfr`, `thunderbird`, or `family/platform` (`caniemail.py clients` lists all).
+
+## How severities are decided (so you can explain them)
+
+- **error** = fails in a *major* client (Apple Mail, Gmail web/iOS/Android, Outlook classic/Outlook.com/mac/iOS/
+  Android, Yahoo, Samsung) with no fallback in the email, **or** causes *collateral damage* (the client drops more
+  than the feature, e.g. Gmail removing the whole `<style>` block).
+- **warning** = fails only in minor clients, or a decorative/enhancement feature fails (shadows, radius, hover, web
+  fonts, dark-mode queries), or a known quirk (missing alt, no charset, Gmail-app styling via classes only).
+- **info** = partial support worth knowing, or a feature that's silently ignored without visible harm.
+
+The grading is data-driven, beyond simple yes/no:
+- **Notes set the scope.** caniemail notes are parsed for scope. "Outlook: padding only on table cells" means
+  padding on a `<td>` passes and padding on an `<a>` is an error. "`auto` value not supported" means only
+  `margin:auto` is flagged.
+- **Fallbacks are recognised.** Fallbacks in the email count: VML (`v:rect`, `v:roundrect`) and MSO ghost
+  tables cover classic Outlook. A hex declaration before an `rgba()`, or a `background-color` next to a
+  gradient, downgrades the issue.
+- **Media-query rules are scoped.** Rules inside `@media` aren't graded for clients that ignore media queries.
+  Zero/`auto`/`none` resets are harmless.
+
+Default target is **all** clients. Narrow it only if the user says their audience is limited: `--clients major`,
+`--clients gmail,apple-mail`.
+
+## Answering "can I use X?"
+
+`caniemail.py verdict gap display:flex "<video>" @font-face --notes` gives one line per feature (worst
+first): SAFE · USE, CHECK NOTES · NEEDS OUTLOOK FALLBACK · FAILS IN MINOR CLIENTS · PROGRESSIVE ENHANCEMENT ONLY · AVOID,
+with the failing major and minor clients, the notes, collateral warnings and the fix. `show X` prints every client's
+latest result (`*` marks major clients), version history ("was yes in v2019"), notes, links, the caniemail test
+email (`data/caniemail-tests/`) and the render-screenshot URL. Always name the specific clients and quote the
+relevant note. Cite the caniemail URL. Broad overview: `references/support-tiers.md` (grep it; it's long).
+
+## Reading the data correctly
+
+- The **latest listed version** per client/platform is current. `y` yes, `a` partial (read the `#n` note), `n` no, `u` unknown.
+- "**Not supported with non Google accounts**" refers to Gmail apps showing Outlook.com/Yahoo/IMAP accounts, which
+  have no `<style>` support. The fix is inline styles.
+- "Outlook Windows (classic)" = Outlook 2007–2021/365 desktop (Word). New Outlook for Windows ≈ Outlook.com.
+- "Estimated support %" is caniemail's share of client/platforms, not market-share weighted.
+- Data snapshot: `data/SOURCE.json`. Refresh: `git clone --depth 1 https://github.com/hteumeuleu/caniemail /tmp/ce &&
+  python3 scripts/build_data.py /tmp/ce`. This regenerates the data, the bugs and all generated references.
 
 ## Files
 
-- `scripts/caniemail.py`: the query / verdict / audit CLI. Run with `--help` for options.
-- `data/features.json`: every feature: `title`, `description`, `category` (css/html/image/others), `keywords`, `last_test_date`, `url`, `notes`, `notes_by_num`, `links`, `body`, and `stats` → `{family: {platform: {version: "y|a|n|u [#note…]"}}}` (versions in tested order, last = latest). Query with `jq` or Python if the CLI doesn't cover a question.
-- `data/clients.json`: client families, their platforms, display names.
-- `references/support-tiers.md`: generated overview of all features by verdict (key clients). It is long, so grep it or jump to a section rather than reading it end to end.
-- `scripts/build_data.py`: refresh the data from upstream: `git clone --depth 1 https://github.com/hteumeuleu/caniemail /tmp/caniemail-src && python3 scripts/build_data.py /tmp/caniemail-src`. Run this if the user wants the latest data or the bundled snapshot looks old.
+- `scripts/lint.py`, `scripts/diagnose.py`, `scripts/autofix.py`, `scripts/caniemail.py`: entry points (`--help`).
+- `scripts/_core.py` (data, clients, verdicts), `_doc.py` (HTML/CSS parser with line numbers),
+  `_analyze.py` (feature detection + grading), `_rules.py` (client quirk rules), `_colors.py` (colour → hex).
+- `data/features.json` (all caniemail fields + stats), `clients.json`, `email-bugs.json`, `fixes.json` (fix per
+  feature), `client-guides.json` (engine + symptom checklist per client), `caniemail-tests/` (159 test emails).
+- `references/fixes.md`: copy-ready compatible patterns. **Read when fixing.**
+- `references/mjml.md`: MJML-specific rules and workflow.
+- `references/clients/*.md`: per-client deep dive (gmail, outlook, apple-mail, yahoo, aol, samsung-email,
+  protonmail, thunderbird, regional-and-others).
+- `references/support-tiers.md`: all features by verdict. `references/caniemail-news.md`: data change log.
+- `tests/`: `python3 -m unittest discover -s tests` (run after changing scripts).

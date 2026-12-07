@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="color-scheme" content="light dark">
+<style>
+  /* reset */
+  @import url('https://fonts.googleapis.com/css2?family=Inter');
+  @font-face { font-family: Brand; src: url(brand.woff2); }
+  :root { --brand: #0a5; }
+  .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card { border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.2); padding: 1rem; width: calc(50% - 8px); }
+  a:hover { color: var(--brand); }
+  .hero { background-image: linear-gradient(#fff, #eee); position: relative; }
+  @media (prefers-color-scheme: dark) { body { background: #111 !important; } }
+  @media (max-width: 600px) { .card { width: 100% !important; } }
+  input:checked + label { font-weight: bold; }
+</style>
+</head>
+<body>
+<!--[if mso]><table><tr><td style="mso-line-height-rule:exactly"><![endif]-->
+<div class="wrap" role="article" aria-label="Newsletter">
+  <section class="card"><h1>Hello</h1><p>Hi there</p>
+    <img src="https://ex.com/a.webp" srcset="https://ex.com/a@2x.webp 2x" width="300" alt="">
+    <svg width="10" height="10"><circle r="5"/></svg>
+  </section>
+  <table cellpadding="0" cellspacing="0" align="center"><tr><td valign="top" style="line-height:24px;font-size:16px">x</td></tr></table>
+  <video src="v.mp4" controls></video>
+  <form><input type="checkbox" id="c"><label for="c">toggle</label><button type="submit">Go</button></form>
+  <a href="#top">top</a> <a href="mailto:a@b.c">mail</a>
+</div>
+</body></html>
