@@ -14,6 +14,20 @@ DATA = os.path.join(SKILL, "data")
 _cache = {}
 
 
+def utf8_stdio():
+    """Use UTF-8 and plain \n line endings for stdio, as on Linux/macOS. On Windows, Python otherwise uses
+    the legacy code page (cp1252 …) when output is piped, so characters such as '→' in notes raise
+    UnicodeEncodeError the moment an agent captures the output, and it writes \r\n where Node writes \n."""
+    for stream, kw in ((sys.stdin, {}), (sys.stdout, {"newline": "\n"}), (sys.stderr, {"newline": "\n"})):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace", **kw)
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
+utf8_stdio()
+
+
 def _load(name):
     if name not in _cache:
         path = os.path.join(DATA, name)
@@ -383,15 +397,17 @@ def load_input(path):
 
 
 def compile_mjml(src):
+    # Use the resolved path: on Windows these are mjml.cmd / npx.cmd, which CreateProcess
+    # can't find from the bare name.
     cmd = None
     if shutil.which("mjml"):
-        cmd = ["mjml", "-i", "-s"]
+        cmd = [shutil.which("mjml"), "-i", "-s"]
     elif shutil.which("npx"):
-        cmd = ["npx", "--yes", "mjml", "-i", "-s"]
+        cmd = [shutil.which("npx"), "--yes", "mjml", "-i", "-s"]
     if not cmd:
         raise SystemExit("MJML input needs the MJML CLI: npm i -g mjml (or have npx available).")
     try:
-        r = subprocess.run(cmd, input=src, capture_output=True, text=True, timeout=180)
+        r = subprocess.run(cmd, input=src, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
     except subprocess.TimeoutExpired:
         raise SystemExit("mjml compile timed out")
     if r.returncode != 0 or not r.stdout.strip():

@@ -448,7 +448,7 @@ def main(argv=None):
             stem = re.sub(r"\.(html?|mjml)$", "", a.file)
             out_path = stem + ".fixed.html"
         if out_path:
-            with open(out_path, "w", encoding="utf-8") as f:
+            with open(out_path, "w", encoding="utf-8", newline="") as f:  # keep \n on Windows too
                 f.write(fixed)
         else:
             sys.stdout.write(fixed)

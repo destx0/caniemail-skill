@@ -276,7 +276,7 @@ describe("python-compatible numbers", () => {
 
 // ---------------------------------------------------------------- parity with the Python scripts
 
-const PY = ["python3", "python"].find((p) => spawnSync(p, ["-c", "import sys; assert sys.version_info >= (3, 8)"]).status === 0);
+const PY = ["python3", "python", "py"].find((p) => spawnSync(p, ["-c", "import sys; assert sys.version_info >= (3, 8)"]).status === 0);
 
 describe("parity with Python scripts", { skip: PY ? false : "python3 not installed" }, () => {
   const both = (base, args) => {

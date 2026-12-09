@@ -1,6 +1,8 @@
 ---
 name: caniemail
 description: Make HTML emails render correctly in every email client (Gmail, Outlook incl. classic Windows/Word, Apple Mail, Yahoo, AOL, Samsung, Proton, GMX…) using the full caniemail.com support dataset plus scripts that lint, diagnose and auto-fix emails. Use this whenever an agent writes, edits, reviews or debugs an HTML or MJML email (newsletter, transactional, marketing template, signature), before sending or committing one, when someone asks whether a CSS property / HTML element / media query / image format works in email, or reports that an email "looks broken", "is unstyled", "ignores my CSS" or "looks different" in a specific client such as Gmail or Outlook, including dark mode, web fonts, buttons, backgrounds, responsive layout and Gmail clipping. Prefer it over memory: client support changes and the notes hold the real caveats.
+license: MIT
+compatibility: Any agent that loads SKILL.md skills (Claude Code, Claude.ai, Google Antigravity, …) on Windows, macOS or Linux. Needs Node 18+ or Python 3.8+, no packages.
 ---
 
 # Can I email: maximum-compatibility email toolkit
@@ -18,6 +20,10 @@ once with `node --version` / `python3 --version`, then use that runtime for ever
 node    $S/scripts/lint.mjs email.html     # Node
 python3 $S/scripts/lint.py  email.html     # Python
 ```
+
+**Windows** works the same (PowerShell or cmd). Python is usually `python` or `py -3` there, not `python3`; forward
+slashes in paths are fine. Pass emails as file paths rather than piping them to `-`: Windows PowerShell 5.1 re-encodes
+piped text and mangles non-ASCII characters. Output is UTF-8 with `\n` line endings on every OS.
 
 Below, `lint`, `diagnose`, `autofix` and `caniemail` mean the `.mjs` or `.py` file for your runtime. Messages that
 say `autofix.py` or `caniemail.py` apply equally to the `.mjs` version. All scripts accept `--json`.
@@ -101,8 +107,8 @@ relevant note. Cite the caniemail URL. Broad overview: `references/support-tiers
   have no `<style>` support. The fix is inline styles.
 - "Outlook Windows (classic)" = Outlook 2007–2021/365 desktop (Word). New Outlook for Windows ≈ Outlook.com.
 - "Estimated support %" is caniemail's share of client/platforms, not market-share weighted.
-- Data snapshot: `data/SOURCE.json`. Refresh: `git clone --depth 1 https://github.com/hteumeuleu/caniemail /tmp/ce &&
-  node scripts/build_data.mjs /tmp/ce` (or `python3 scripts/build_data.py /tmp/ce`; both write identical files).
+- Data snapshot: `data/SOURCE.json`. Refresh: `git clone --depth 1 https://github.com/hteumeuleu/caniemail ce-src`,
+  then `node scripts/build_data.mjs ce-src` (or `python3 scripts/build_data.py ce-src`; both write identical files).
   This regenerates the data, the bugs and all generated references.
 
 ## Files

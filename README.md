@@ -1,9 +1,10 @@
 # caniemail skill
 
-An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) that makes HTML emails work in
+An [Agent Skill](https://agentskills.io) that makes HTML emails work in
 **every** email client: Gmail (incl. apps with non-Google accounts), Outlook (incl. classic Windows/Word),
 Apple Mail, Yahoo/AOL, Samsung, Proton, GMX/WEB.DE and more. Built for agents: every command has `--json`
-output and meaningful exit codes.
+output and meaningful exit codes. Works with any agent that loads `SKILL.md` skills (Claude Code, Claude.ai,
+Google Antigravity, …) on Windows, macOS and Linux.
 
 Runs on **Node 18+ or Python 3.8+**, whichever your project has. Every script exists as `scripts/<name>.mjs`
 (Node) and `scripts/<name>.py` (Python) with identical options, output and exit codes. Neither needs any
@@ -33,23 +34,38 @@ In the table, `lint` means `node scripts/lint.mjs` or `python3 scripts/lint.py`,
 ## Install
 
 The release zip `caniemail-skill.zip` contains a single `caniemail/` folder. Unzip it into your agent's skills
-directory:
+directory, so that you end up with `<skills dir>/caniemail/SKILL.md`:
+
+| Agent | One project (commit it to share) | All your projects |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Claude.ai | upload the zip under Settings → Capabilities → Skills | |
+| Other `SKILL.md` agents | wherever they look for skills | |
+
+macOS / Linux:
 
 ```bash
-# Claude Code, one project (commit it so everyone on the project gets the skill)
-mkdir -p .claude/skills && unzip caniemail-skill.zip -d .claude/skills/   # -> .claude/skills/caniemail/SKILL.md
-
-# Claude Code, all your projects
-mkdir -p ~/.claude/skills && unzip caniemail-skill.zip -d ~/.claude/skills/
+mkdir -p .claude/skills && unzip caniemail-skill.zip -d .claude/skills/     # Claude Code
+mkdir -p .agents/skills && unzip caniemail-skill.zip -d .agents/skills/     # Antigravity
 
 # or straight from git
-git clone https://github.com/destx0/caniemail-skill ~/.claude/skills/caniemail
+git clone https://github.com/destx0/caniemail-skill .agents/skills/caniemail
 ```
 
-For Claude.ai, upload the zip itself under Settings → Capabilities → Skills. Other agents that read `SKILL.md`
-files work the same way: put the `caniemail/` folder wherever they look for skills.
+Windows (PowerShell):
 
-Requirements: Node 18+ **or** Python 3.8+. MJML input also needs `mjml` on PATH or `npx`.
+```powershell
+Expand-Archive caniemail-skill.zip -DestinationPath .claude\skills          # Claude Code
+Expand-Archive caniemail-skill.zip -DestinationPath .agents\skills          # Antigravity
+Expand-Archive caniemail-skill.zip -DestinationPath "$HOME\.gemini\config\skills"   # Antigravity, global
+```
+
+`Expand-Archive` creates the folders. To use one copy for both agents, install it in one place and point the other
+at it with a symlink or junction.
+
+Requirements: Node 18+ **or** Python 3.8+. MJML input also needs `mjml` on PATH or `npx`. On Windows, Python is
+usually `python` or `py -3` rather than `python3`.
 
 ## Try it
 
@@ -57,14 +73,16 @@ Requirements: Node 18+ **or** Python 3.8+. MJML input also needs `mjml` on PATH 
 # Node
 node scripts/lint.mjs tests/fixtures/bad.html
 node scripts/diagnose.mjs tests/fixtures/bad.html --client gmail --symptom "unstyled in the gmail app"
-node scripts/autofix.mjs tests/fixtures/bad.html -o /tmp/fixed.html
+node scripts/autofix.mjs tests/fixtures/bad.html -o fixed.html
 node scripts/caniemail.mjs verdict gap display:flex @font-face prefers-color-scheme --notes
 node --test tests/skill.test.mjs
 
-# Python: same commands with .py
+# Python: same commands with .py (on Windows: python or py -3)
 python3 scripts/lint.py tests/fixtures/bad.html
 python3 -m unittest discover -s tests
 ```
+
+CI runs both suites on Linux, macOS and Windows, plus a Node-only run on Windows with Python removed.
 
 When Python is installed, the Node test suite also runs both ports on the same inputs and checks that the outputs
 match. Change both ports together.
@@ -72,8 +90,8 @@ match. Change both ports together.
 ## Update the data
 
 ```bash
-git clone --depth 1 https://github.com/hteumeuleu/caniemail /tmp/caniemail-src
-node scripts/build_data.mjs /tmp/caniemail-src        # or: python3 scripts/build_data.py /tmp/caniemail-src
+git clone --depth 1 https://github.com/hteumeuleu/caniemail ../caniemail-src
+node scripts/build_data.mjs ../caniemail-src        # or: python3 scripts/build_data.py ../caniemail-src
 ```
 
 Either script writes the same files, refreshes email-bugs and regenerates the references.

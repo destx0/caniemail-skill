@@ -35,7 +35,8 @@ def lint_html(html, clients="all"):
 
 
 def run(script, *args):
-    return subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, script), *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, script), *args], capture_output=True, text=True,
+                          encoding="utf-8")
 
 
 class Data(unittest.TestCase):

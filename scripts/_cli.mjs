@@ -146,8 +146,12 @@ export async function runMain(main) {
 
 /** True when the module at `url` is the script node was started with. */
 export function isMain(url) {
+  if (!process.argv[1]) return false;
   try {
-    return realpathSync(fileURLToPath(url)) === realpathSync(process.argv[1]);
+    const a = realpathSync.native(fileURLToPath(url));
+    const b = realpathSync.native(path.resolve(process.argv[1]));
+    // Windows paths are case-insensitive (c:\ vs C:\, a differently-cased cd, 8.3 short names).
+    return process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b;
   } catch {
     return false;
   }
