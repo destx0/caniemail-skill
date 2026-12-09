@@ -29,7 +29,7 @@ def words(s):
 
 
 def guide_keys(targets):
-    fams = {f for f, _ in targets}
+    fams = dict.fromkeys(f for f, _ in targets)  # first-seen order, deterministic (a set is not)
     keys = [f for f in fams if f in core._load("client-guides.json")]
     if not keys:
         keys = ["_regional"]

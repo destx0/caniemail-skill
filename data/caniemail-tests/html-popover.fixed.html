@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="date=no">
+    <meta name="format-detection" content="address=no">
+    <meta name="format-detection" content="email=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>TEST</title>
+
+</head>
+<body>
+  <div style="max-width: 600px;">
+    <button popovertarget="my-popover">Open popover</button><br><br>
+    <button popovertarget="my-popover1" popovertargetaction="toggle">popovertargetaction Toggle</button><br><br>
+    <button popovertarget="my-popover2" popovertargetaction="show">popovertargetaction Show</button><br><br>
+    <button commandFor="my-popover3" command="toggle-popover">command togle popover</button><br><br>
+    <button commandFor="my-popover4" command="show-popover">command show popover</button><br><br>
+    <button command="show-modal" commandfor="my-dialog">Open dialog</button><br><br>
+    <button command="show-modal" commandfor="my-dialog2">Open dialog2</button><br><br>
+
+    <div popover id="my-popover" style="padding:20px; border-radius:8px">Popover opened without popovertargetaction.</div>
+    <div popover id="my-popover1" style="padding:20px; border-radius:8px">Popover opened without popovertargetaction toggle.</div>
+    <div popover id="my-popover2" style="padding:20px; border-radius:8px">Popover opened without popovertargetaction show.
+      <button popovertarget="my-popover2" popovertargetaction="hide">popovertargetaction Hide popover</button>
+    </div>
+    <div popover id="my-popover3" style="padding:20px; border-radius:8px">Popover opened without command toggle.</div>
+    <div popover id="my-popover4" style="padding:20px; border-radius:8px">Popover opened without command show.
+      <button commandFor="my-popover4" command="hide-popover">command Hide popover</button>
+    </div>
+    <dialog id="my-dialog" style="padding:20px; border-radius:8px">Greetings, I am some text in a dialog
+    <button type="button" commandfor="my-dialog" command="close">Close dialog</button>
+    </dialog>
+    <dialog id="my-dialog2" open style="padding:20px; border-radius:8px">Dialog open by default
+    <button type="button" commandfor="my-dialog2" command="close">Close dialog</button>
+    </dialog>
+
+  </div>
+</body>
+</html>

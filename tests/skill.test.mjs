@@ -280,13 +280,12 @@ const PY = ["python3", "python", "py"].find((p) => spawnSync(p, ["-c", "import s
 
 describe("parity with Python scripts", { skip: PY ? false : "python3 not installed" }, () => {
   const both = (base, args) => {
-    const env = { ...process.env, PYTHONHASHSEED: "0" };
+    const env = { ...process.env, PYTHONHASHSEED: "random" };
     const p = spawnSync(PY, ["-I", path.join(SCRIPTS, base + ".py"), ...args], { encoding: "utf8", env });
     const n = spawnSync(process.execPath, [path.join(SCRIPTS, base + ".mjs"), ...args], { encoding: "utf8" });
     return [p, n];
   };
-  // covered_by_fallback comes from a Python set (order varies per process): compare sorted.
-  const norm = (s) => JSON.stringify(JSON.parse(s), (k, v) => (k === "covered_by_fallback" ? [...v].sort() : v));
+  const norm = (s) => JSON.stringify(JSON.parse(s));
   const cases = [
     ["lint", [path.join(FIX, "bad.html")]],
     ["lint", [path.join(FIX, "bad.html"), "--json"]],

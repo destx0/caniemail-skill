@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <!--[if mso]><xml>
+  <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+  <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+  </xml><![endif]-->
+  <title>Media query</title>
+<style>
+  body { margin:0;}
+  
+</style>
+
+<style>
+@media screen {
+  .screen {
+    background: green;
+  }
+}
+</style>
+
+
+<style>
+@media screen and (min-width:0px) {
+  .min-width {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (min-width:0px) {
+  @media screen and (min-width:0px) {
+    .min-width-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (min-height:0px) {
+  .min-height {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (min-height:0px) {
+  @media screen and (min-height:0px) {
+    .min-height-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (max-width:9999px) {
+  .max-width {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (max-width:9999px) {
+  @media screen and (max-width:9999px) {
+    .max-width-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+<style>
+@media screen and (max-height:9999px) {
+  .max-height {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (max-height:9999px) {
+  @media screen and (max-height:9999px) {
+    .max-height-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (max-device-width:9999px) {
+  .max-device-width {
+    background: green;
+  }
+}
+</style>
+
+<style>
+@media screen and (min-device-width:0px) {
+  .min-device-width {
+    background: green;
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (min-width:0px) and (max-width:9999px) {
+  .min-width-max-width {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (min-width:0px) and (max-width:9999px) {
+  @media screen and (min-width:0px) and (max-width:9999px) {
+    .min-width-max-width-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (-webkit-device-pixel-ratio) {
+  .webkit-device-pixel-ratio {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (-webkit-device-pixel-ratio) {
+  @media screen and (-webkit-device-pixel-ratio) {
+    .webkit-device-pixel-ratio-nested {
+      background: green;
+    }
+  }
+}
+</style>
+
+
+
+<style>
+@media screen and (orientation: landscape) {
+  .landscape {
+    background: green;
+  }
+}
+</style>
+<style>
+@media screen and (orientation: portrait) {
+  .portrait {
+    background: green;
+  }
+}
+</style>
+
+<style>
+  @media screen {
+    .atinatviewport {
+      background: green;
+    }
+    @viewport { width:320px; }
+  }
+</style>
+<style>
+  @media screen {
+    .atinatfont {
+      background: green;
+    }
+    @font-face {
+      font-family: 'Proxima Nova Regular';
+      src: url('proximanova-regular-webfont.woff') format('woff'),
+      url('proximanova-regular-webfont.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+}
+</style>
+<style>
+@media screen  {
+  @media screen  {
+    .atinat {
+      background: green;
+    }
+  }
+}
+</style>
+</head>
+<body class="body">
+
+  <div class="screen" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">screen</div>
+
+  <div class="min-width" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-width</div>
+  <div class="min-width-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-width-nested</div>
+
+  <div class="min-height" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-height</div>
+  <div class="min-height-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-height-nested</div>
+
+  <div class="max-width" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">max-width</div>
+  <div class="max-width-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">max-width-nested</div>
+
+  <div class="max-height" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">max-height</div>
+  <div class="max-height-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">max-height-nested</div>
+
+  <div class="max-device-width" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">max-device-width</div>
+  <div class="min-device-width" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-device-width</div>
+
+  <div class="min-width-max-width" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-width max-width</div>
+  <div class="min-width-max-width-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">min-width-max-width-nested</div>
+
+  <div class="webkit-device-pixel-ratio" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">webkit-device-pixel-ratio</div>
+  <div class="webkit-device-pixel-ratio-nested" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">webkit-device-pixel-ratio-nested</div>
+
+  <div class="landscape" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">landscape</div>
+  <div class="portrait" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">portrait</div>
+
+  <div class="atinat" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">at-in-at</div>
+  <div class="atinatfont" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">at-in-at with @font-face</div>
+  <div class="atinatviewport" style="background:red; padding:11px; margin:11px; font-size:18px; border:2px solid black">at-in-at with @viewport</div>
+</body>
+</html>

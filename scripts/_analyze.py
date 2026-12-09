@@ -478,7 +478,8 @@ def grade_feature(slug, occs, targets, mso_text, html):
         rx, kind = GLOBAL_FALLBACKS[slug]
         if re.search(rx, html, re.I):
             fallback = kind
-    covered = {fp for fp in fail if fp in core.CLASSIC_OUTLOOK} if fallback else set()
+    # A list in `fail` order (not a set) so the JSON output is the same on every run and matches Node.
+    covered = [fp for fp in fail if fp in core.CLASSIC_OUTLOOK] if fallback else []
     major_fail = [fp for fp in fail if fp in core.MAJOR and fp not in covered]
     any_fail = [fp for fp in fail if fp not in covered]
     major_coll = [fp for fp in collateral if fp in core.MAJOR]
