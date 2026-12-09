@@ -31,7 +31,6 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Apple Mail iOS
 | cursor | `css-cursor` | **no** #3 | partial #1 | #1: Partial. URL is not supported.<br>#3: iOS assistive touch does not respond to cursor. |
 | hyphenate-limit-chars | `css-hyphenate-limit-chars` | **no** | **no** |  |
 | inline-size  | `css-inline-size` | **no** | **no** |  |
-| max-width | `css-max-width` | partial #2 | yes | #2: Partial. Doesn't work on `<table>` elements, as per [CSS 2.1 specification](https://www.w3.org/TR/CSS2/visudet.html#min-max-widths). |
 | overflow | `css-overflow` | partial #4 | partial #4 | #4: Partial. `overflow-block` & `overflow-inline` not supported. |
 | overflow-wrap | `css-overflow-wrap` | partial #1 | partial #1 | #1: Buggy. Requires `word-break:normal` to reset Apple Mail default style (See [issue#394](https://github.com/hteumeuleu/caniemail/issues/394).) |
 | position | `css-position` | partial #1 | partial #1 | #1: Partial. Supports `relative`, `absolute` but not `sticky` and `fixed`. |

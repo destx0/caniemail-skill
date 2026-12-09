@@ -43,11 +43,11 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Samsung Email 
 | margin-inline & margin-block | `css-margin-inline-block` | **no** |  |
 | max() | `css-function-max` | partial #2 | #2: Partial. Not supported with Microsoft accounts. |
 | min() | `css-function-min` | partial #2 | #2: Partial. Not supported with Microsoft accounts. |
+| overflow | `css-overflow` | partial #4 | #4: Partial. `overflow-block` & `overflow-inline` not supported. |
 | padding-inline & padding-block | `css-padding-inline-block` | **no** |  |
 | position | `css-position` | partial #1 | #1: Partial. Supports `relative`, `absolute` but not `sticky` and `fixed`. |
 | system-ui, ui-serif, ui-sans-serif, ui-rounded, ui-monospace | `css-sytem-ui` | partial #1 | #1: Partial. Supports `system-ui` only. |
 | text-align | `css-text-align` | partial #3 #5 | #3: Partial. Doesn't support the `match-parent` value.<br>#5: Supports the vendor prefixed value `-webkit-match-parent`. |
-| text-decoration-thickness | `css-text-decoration-thickness` | **no** |  |
 | text-emphasis | `css-text-emphasis` | **no** |  |
 | text-emphasis-position | `css-text-emphasis-position` | **no** |  |
 | text-justify | `css-text-justify` | **no** #1 | #1: Buggy. `text-justify` is stripped |
