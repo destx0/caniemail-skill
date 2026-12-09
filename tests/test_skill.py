@@ -56,6 +56,11 @@ class Data(unittest.TestCase):
         self.assertEqual(set(core.resolve_clients("outlook-windows")), {("outlook", "windows"), ("outlook", "windows-mail")})
         self.assertIn(("outlook", "outlook-com"), core.resolve_clients("new-outlook"))
 
+    def test_latest_is_upstream_newest(self):
+        # build_data keeps upstream (chronological) version order; sorting would put "6.1" after "12.2".
+        self.assertEqual(core.latest(core.features()["css-max-width"], "apple-mail", "ios")[0], "12.2")
+        self.assertEqual(core.latest(core.features()["css-variables"], "outlook", "macos")[:2], ("16.80", "n"))
+
     def test_resolve_feature(self):
         for name, slug in (("gap", "css-gap"), ("display:flex", "css-display-flex"), ("<video>", "html-video"),
                            ("@media", "css-at-media"), (":hover", "css-pseudo-class-hover"), ("dark mode", "css-at-media-prefers-color-scheme")):

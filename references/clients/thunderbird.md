@@ -26,11 +26,11 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Thunderbird ma
 | @media (prefers-color-scheme) | `css-at-media-prefers-color-scheme` | **no** | – |  |
 | @media (prefers-reduced-motion) | `css-at-media-prefers-reduced-motion` | **no** | – |  |
 | @supports | `css-at-supports` | **no** | – |  |
+| animation | `css-animation` | **no** | – |  |
 | aspect-ratio | `css-aspect-ratio` | **no** | – |  |
 | hyphenate-limit-chars | `css-hyphenate-limit-chars` | **no** | – |  |
 | lch(), oklch(), lab(), oklab() | `css-modern-color` | **no** | – |  |
 | system-ui, ui-serif, ui-sans-serif, ui-rounded, ui-monospace | `css-sytem-ui` | partial #1 | – | #1: Partial. Supports `system-ui` only. |
-| text-decoration-thickness | `css-text-decoration-thickness` | **no** | – |  |
 | <button type="reset"> element | `html-button-reset` | partial #2 | – | #2: Buggy. Interacting with the element submits the form it belongs in. |
 | <input type="checkbox"> element | `html-input-checkbox` | partial #2 | – | #2: Buggy. Interacting with the element submits the form it belongs in. |
 | <input type="hidden"> element | `html-input-hidden` | partial #2 | – | #2: Buggy. Interacting with the element submits the form it belongs in. |
@@ -49,7 +49,6 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Thunderbird ma
 | HTML5 doctype | `html-doctype` | **no** #1 | – | #1: Buggy. Renders as if there was no doctype with an Outlook email, and in HTML5 otherwise. |
 | popover attribute | `html-popover` | partial #3 | – | #3: Buggy. A button with just an image inside will trigger an image zoom rather than the popover. |
 | target attribute | `html-target` | partial #3 | – | #3: The attribute is supported but links always open in a new window anyway. |
-| AVIF image format | `image-avif` | **no** | – |  |
 | HDR image format | `image-hdr` | **no** | **no** |  |
 | HEIF image format | `image-heif` | **no** | **no** |  |
 | TIFF image format | `image-tiff` | **no** | **no** |  |

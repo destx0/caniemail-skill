@@ -8,31 +8,41 @@ description: Make HTML emails render correctly in every email client (Gmail, Out
 Goal: **the email works everywhere**, including classic Outlook for Windows (Word engine) and Gmail apps
 with non-Google accounts. This skill bundles caniemail.com's full data (308 features × 48 client/platforms,
 every note, the test emails), the hteumeuleu/email-bugs tracker (154 known client bugs) and curated per-client
-guides. Four stdlib-Python scripts (no installs; MJML needs the `mjml` CLI or `npx`) turn this into answers.
+guides. Four scripts turn this into answers. No installs needed (MJML input needs the `mjml` CLI or `npx`).
 
-Run scripts from this skill's directory (`S=<skill dir>`): `python3 $S/scripts/<script> …`. All accept `--json`.
+**Runtime: Node or Python, whichever exists.** Every script ships twice with identical options, output and exit
+codes: `scripts/<name>.mjs` (Node 18+, no npm packages) and `scripts/<name>.py` (Python 3.8+, stdlib only). Check
+once with `node --version` / `python3 --version`, then use that runtime for everything. With `S=<skill dir>`:
+
+```bash
+node    $S/scripts/lint.mjs email.html     # Node
+python3 $S/scripts/lint.py  email.html     # Python
+```
+
+Below, `lint`, `diagnose`, `autofix` and `caniemail` mean the `.mjs` or `.py` file for your runtime. Messages that
+say `autofix.py` or `caniemail.py` apply equally to the `.mjs` version. All scripts accept `--json`.
 
 | Task | Command |
 |---|---|
-| Gate an email before send/commit | `lint.py email.html` (or `.mjml`) → exit 0 = pass, 1 = errors |
-| "Why does it break in Gmail/Outlook/…?" | `diagnose.py email.html --client gmail [--symptom "…"]` |
-| Fix what can be fixed automatically | `autofix.py email.html -o email.fixed.html` |
-| "Can I use X in email?" | `caniemail.py verdict X --notes` / `caniemail.py show X` |
-| What does client Y not support? | `caniemail.py client gmail` / `diagnose.py --client gmail` |
-| Known bugs for a client | `caniemail.py bugs <words> --client outlook` |
+| Gate an email before send/commit | `lint email.html` (or `.mjml`) → exit 0 = pass, 1 = errors |
+| "Why does it break in Gmail/Outlook/…?" | `diagnose email.html --client gmail [--symptom "…"]` |
+| Fix what can be fixed automatically | `autofix email.html -o email.fixed.html` |
+| "Can I use X in email?" | `caniemail verdict X --notes` / `caniemail show X` |
+| What does client Y not support? | `caniemail client gmail` / `diagnose --client gmail` |
+| Known bugs for a client | `caniemail bugs <words> --client outlook` |
 
 ## Agent workflow: writing or changing an email
 
 1. **Write it with safe patterns.** Tables for layout, inline styles, hex colours, px units, JPG/PNG/GIF,
    absolute https URLs. Copy from `references/fixes.md` (container, hybrid columns, bulletproof buttons, VML
    backgrounds, fonts, dark mode, boilerplate). For MJML, read `references/mjml.md`.
-2. **Auto-fix:** `autofix.py email.html --in-place` (or `-o`). It converts colours, including the space-separated
+2. **Auto-fix:** `autofix email.html --in-place` (or `-o`). It converts colours, including the space-separated
    `rgb(0 0 0 / .5)` syntax that makes Gmail drop the whole `<style>`. It also converts rem→px, resolves CSS
    variables and simple `calc()`, strips CSS comments, inlines `<style>` rules (keeping `@media`/`:hover`) and adds
    the charset/viewport/Apple/Office-DPI head boilerplate and `xmlns:v/o`. It adds `width` attributes to images
    and `mso-hide:all` / `mso-line-height-rule`. Its output is idempotent and leaves MSO comments untouched.
    Add `--tables` to reset layout tables.
-3. **Lint:** `lint.py email.html --json`. Fix every `error` by hand using each issue's `fix` and
+3. **Lint:** `lint email.html --json`. Fix every `error` by hand using each issue's `fix` and
    `references/fixes.md`, then re-run until exit code 0. Review `warning`s and fix them unless they're intentional
    enhancements (e.g. `border-radius` square in Outlook is fine). Silence a deliberate one with
    `<!-- caniemail-ignore: css-border-radius -->` or `--ignore`, and say why.
@@ -41,7 +51,7 @@ Run scripts from this skill's directory (`S=<skill dir>`): `python3 $S/scripts/<
 
 ## Agent workflow: "it's broken in <client>"
 
-Run `diagnose.py email.html --client <client> --symptom "<what the user sees>"`. It shows **only that client's**
+Run `diagnose email.html --client <client> --symptom "<what the user sees>"`. It shows **only that client's**
 problems: what breaks, with the caniemail note explaining why and the fix. It adds the client's engine summary,
 a symptom → cause → fix checklist ranked by your symptom (items already found in the markup are marked
 DETECTED) and matching known bugs from email-bugs. Fix the DETECTED causes first. If nothing in the markup
@@ -51,7 +61,7 @@ unsupported-feature table, collateral-damage notes, bug list).
 
 Client names: `gmail`, `gmail-ios`, `gmail-android`, `outlook` (all), `outlook-windows`/`outlook-classic`,
 `outlook.com`/`new-outlook`, `outlook-mac`, `apple-mail`/`iphone`, `yahoo`, `aol`, `samsung`, `proton`, `gmx`,
-`web.de`, `orange`, `sfr`, `thunderbird`, or `family/platform` (`caniemail.py clients` lists all).
+`web.de`, `orange`, `sfr`, `thunderbird`, or `family/platform` (`caniemail clients` lists all).
 
 ## How severities are decided (so you can explain them)
 
@@ -77,7 +87,7 @@ Default target is **all** clients. Narrow it only if the user says their audienc
 
 ## Answering "can I use X?"
 
-`caniemail.py verdict gap display:flex "<video>" @font-face --notes` gives one line per feature (worst
+`caniemail verdict gap display:flex "<video>" @font-face --notes` gives one line per feature (worst
 first): SAFE · USE, CHECK NOTES · NEEDS OUTLOOK FALLBACK · FAILS IN MINOR CLIENTS · PROGRESSIVE ENHANCEMENT ONLY · AVOID,
 with the failing major and minor clients, the notes, collateral warnings and the fix. `show X` prints every client's
 latest result (`*` marks major clients), version history ("was yes in v2019"), notes, links, the caniemail test
@@ -92,13 +102,16 @@ relevant note. Cite the caniemail URL. Broad overview: `references/support-tiers
 - "Outlook Windows (classic)" = Outlook 2007–2021/365 desktop (Word). New Outlook for Windows ≈ Outlook.com.
 - "Estimated support %" is caniemail's share of client/platforms, not market-share weighted.
 - Data snapshot: `data/SOURCE.json`. Refresh: `git clone --depth 1 https://github.com/hteumeuleu/caniemail /tmp/ce &&
-  python3 scripts/build_data.py /tmp/ce`. This regenerates the data, the bugs and all generated references.
+  node scripts/build_data.mjs /tmp/ce` (or `python3 scripts/build_data.py /tmp/ce`; both write identical files).
+  This regenerates the data, the bugs and all generated references.
 
 ## Files
 
-- `scripts/lint.py`, `scripts/diagnose.py`, `scripts/autofix.py`, `scripts/caniemail.py`: entry points (`--help`).
-- `scripts/_core.py` (data, clients, verdicts), `_doc.py` (HTML/CSS parser with line numbers),
-  `_analyze.py` (feature detection + grading), `_rules.py` (client quirk rules), `_colors.py` (colour → hex).
+- `scripts/{lint,diagnose,autofix,caniemail,build_data}.{mjs,py}`: entry points (`--help`), Node and Python.
+- Shared modules, one per runtime: `_core` (data, clients, verdicts), `_doc` (HTML/CSS parser with line numbers),
+  `_analyze` (feature detection + grading), `_rules` (client quirk rules), `_colors` (colour → hex). Node-only
+  helpers: `_py.mjs` (Python-compatible rounding/ordering so both ports print the same thing), `_cli.mjs` (argument
+  parsing), `_entities.json` (HTML entity table).
 - `data/features.json` (all caniemail fields + stats), `clients.json`, `email-bugs.json`, `fixes.json` (fix per
   feature), `client-guides.json` (engine + symptom checklist per client), `caniemail-tests/` (159 test emails).
 - `references/fixes.md`: copy-ready compatible patterns. **Read when fixing.**
@@ -106,4 +119,5 @@ relevant note. Cite the caniemail URL. Broad overview: `references/support-tiers
 - `references/clients/*.md`: per-client deep dive (gmail, outlook, apple-mail, yahoo, aol, samsung-email,
   protonmail, thunderbird, regional-and-others).
 - `references/support-tiers.md`: all features by verdict. `references/caniemail-news.md`: data change log.
-- `tests/`: `python3 -m unittest discover -s tests` (run after changing scripts).
+- `tests/`: `node --test tests/skill.test.mjs` and/or `python3 -m unittest discover -s tests`. Run after changing
+  scripts. Change both ports together: when Python is installed, the Node suite also checks the two produce the same output.

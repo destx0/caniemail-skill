@@ -33,50 +33,50 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | Feature | Slug | Outlook Android | Outlook iOS | Outlook macOS | Outlook.com / new Outlook | Outlook Windows (classic) | Windows Mail | Notes |
 |---|---|---|---|---|---|---|---|---|
 | !important keyword | `css-important` | yes | yes | yes | yes | partial #4 #5 | partial #4 | #4: Partial. Only supported with a space before.<br>#5: Partial. Not supported inline. (See [email-bugs#31](https://github.com/hteumeuleu/email-bugs/issues/31)) |
-| ::after | `css-pseudo-element-after` | **no** | **no** | partial #1 | partial #3 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#3: Partial. Only supported on type selectors. |
-| ::before | `css-pseudo-element-before` | **no** | **no** | partial #1 | partial #3 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#3: Partial. Only supported on type selectors. |
-| ::first-letter | `css-pseudo-element-first-letter` | **no** | **no** | partial #1 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: Partial. Only supported on type selectors. |
-| ::first-line | `css-pseudo-element-first-line` | **no** | **no** | partial #1 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: Partial. Only supported on type selectors. |
-| ::marker | `css-pseudo-element-marker` | **no** | **no** | yes | **no** | **no** #1 | **no** | #1: Not supported. But `@list` declarations can achieve the same thing. |
-| ::placeholder | `css-pseudo-element-placeholder` | **no** | **no** | partial #1 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: The pseudo-element is supported but `<input>` elements are not. |
-| :active | `css-pseudo-class-active` | yes | **no** | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :checked | `css-pseudo-class-checked` | partial #1 | partial #1 | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| ::after | `css-pseudo-element-after` | **no** | partial #3 | partial #1 #3 | partial #3 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#3: Partial. Only supported on type selectors. |
+| ::before | `css-pseudo-element-before` | **no** | partial #3 | partial #1 #3 | partial #3 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#3: Partial. Only supported on type selectors. |
+| ::first-letter | `css-pseudo-element-first-letter` | **no** | partial #2 | partial #1 #2 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: Partial. Only supported on type selectors. |
+| ::first-line | `css-pseudo-element-first-line` | **no** | partial #2 | partial #1 #2 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: Partial. Only supported on type selectors. |
+| ::marker | `css-pseudo-element-marker` | **no** | **no** | **no** | **no** | **no** #1 | **no** | #1: Not supported. But `@list` declarations can achieve the same thing. |
+| ::placeholder | `css-pseudo-element-placeholder` | **no** | partial #2 | partial #1 #2 | partial #2 | **no** | **no** | #1: Not supported with non Outlook accounts.<br>#2: The pseudo-element is supported but `<input>` elements are not. |
+| :active | `css-pseudo-class-active` | yes | **no** | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :checked | `css-pseudo-class-checked` | partial #1 | partial #1 | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
 | :default | `css-pseudo-class-default` | yes | yes | yes | partial #1 | **no** | **no** | #1: Works on input[radio] and input[checkbox] only. |
-| :first-child | `css-pseudo-class-first-child` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :first-of-type | `css-pseudo-class-first-of-type` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :focus | `css-pseudo-class-focus` | yes | **no** | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :first-child | `css-pseudo-class-first-child` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :first-of-type | `css-pseudo-class-first-of-type` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :focus | `css-pseudo-class-focus` | yes | **no** | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
 | :focus-visible | `css-pseudo-class-focus-visible` | partial #1 | ? | partial #1 | partial #1 | **no** | ? | #1: Partial. Only supported on type selectors. |
 | :focus-within | `css-pseudo-class-focus-within` | partial #1 | ? | partial #1 | **no** | **no** | ? | #1: Partial. Only supported on type selectors. |
 | :has() | `css-pseudo-class-has` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| :hover | `css-pseudo-class-hover` | yes | **no** | yes | partial #2 | **no** | **no** | #2: Partial. Only supported on type selectors. |
-| :last-child | `css-pseudo-class-last-child` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :last-of-type | `css-pseudo-class-last-of-type` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :link | `css-pseudo-class-link` | yes | yes | yes | partial #1 | yes | yes | #1:  |
-| :not | `css-pseudo-class-not` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| :nth-child | `css-pseudo-class-nth-child` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| :nth-last-child | `css-pseudo-class-nth-last-child` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| :nth-last-of-type | `css-pseudo-class-nth-last-of-type` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| :nth-of-type | `css-pseudo-class-nth-of-type` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| :only-child | `css-pseudo-class-only-child` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :only-of-type | `css-pseudo-class-only-of-type` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| :target | `css-pseudo-class-target` | yes | yes | yes | partial #1 #2 | **no** | **no** | #1: Partial. Only supported on type selectors.<br>#2: Buggy. Not filtered but doesn't work. |
-| :visited | `css-pseudo-class-visited` | yes | yes | yes | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
-| @font-face | `css-at-font-face` | **no** | **no** | yes | **no** | partial #4 | **no** | #4: Partial. The declaration is supported but distant fonts are ignored. |
-| @import | `css-at-import` | **no** | **no** | yes | **no** | yes | yes |  |
-| @keyframes | `css-at-keyframes` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| @media | `css-at-media` | partial #1 | partial #1 | yes | partial #1 #10 | **no** | **no** | #1: Partial. Does not support nested media queries.<br>#10: Partial. Nested media queries are removed. |
+| :hover | `css-pseudo-class-hover` | yes | **no** | partial #2 | partial #2 | **no** | **no** | #2: Partial. Only supported on type selectors. |
+| :last-child | `css-pseudo-class-last-child` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :last-of-type | `css-pseudo-class-last-of-type` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :link | `css-pseudo-class-link` | yes | yes | partial #1 | partial #1 | yes | yes | #1:  |
+| :not | `css-pseudo-class-not` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| :nth-child | `css-pseudo-class-nth-child` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| :nth-last-child | `css-pseudo-class-nth-last-child` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| :nth-last-of-type | `css-pseudo-class-nth-last-of-type` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| :nth-of-type | `css-pseudo-class-nth-of-type` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| :only-child | `css-pseudo-class-only-child` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :only-of-type | `css-pseudo-class-only-of-type` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| :target | `css-pseudo-class-target` | yes | yes | partial #1 #2 | partial #1 #2 | **no** | **no** | #1: Partial. Only supported on type selectors.<br>#2: Buggy. Not filtered but doesn't work. |
+| :visited | `css-pseudo-class-visited` | yes | yes | partial #1 | partial #1 | **no** | **no** | #1: Partial. Only supported on type selectors. |
+| @font-face | `css-at-font-face` | **no** | **no** | **no** | **no** | partial #4 | **no** | #4: Partial. The declaration is supported but distant fonts are ignored. |
+| @import | `css-at-import` | **no** | **no** | **no** | **no** | yes | yes |  |
+| @keyframes | `css-at-keyframes` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| @media | `css-at-media` | partial #1 | partial #1 | partial #1 #10 | partial #1 #10 | **no** | **no** | #1: Partial. Does not support nested media queries.<br>#10: Partial. Nested media queries are removed. |
 | @media (-webkit-device-pixel-ratio) | `css-at-media-device-pixel-ratio` | yes | yes | yes | yes | **no** | **no** |  |
 | @media (hover), @media (any-hover) | `css-at-media-hover` | yes | yes | yes | yes | **no** | **no** |  |
 | @media (orientation) | `css-at-media-orientation` | yes | yes | yes | yes | **no** | **no** |  |
-| @media (prefers-color-scheme) | `css-at-media-prefers-color-scheme` | yes #3 | yes #3 | yes | yes #3 | **no** | **no** | #3: Additional custom `data` attributes (`data-ogsc`, `data-ogac`, `data-ogsb`, `data-ogab`) are added when viewing an email in dark mode. See [this article](https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/) for examples. |
+| @media (prefers-color-scheme) | `css-at-media-prefers-color-scheme` | yes #3 | yes #3 | yes #3 | yes #3 | **no** | **no** | #3: Additional custom `data` attributes (`data-ogsc`, `data-ogac`, `data-ogsb`, `data-ogab`) are added when viewing an email in dark mode. See [this article](https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/) for examples. |
 | @media (prefers-reduced-motion) | `css-at-media-prefers-reduced-motion` | yes | yes | yes | yes | **no** | **no** |  |
-| @supports | `css-at-supports` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| @supports | `css-at-supports` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | accent-color | `css-accent-color` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | Adjacent sibling combinator | `css-selector-adjacent-sibling` | yes | yes | yes | yes | **no** | **no** |  |
 | align-items | `css-align-items` | yes | yes | yes | yes | **no** | **no** |  |
-| animation | `css-animation` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| animation | `css-animation` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | aspect-ratio | `css-aspect-ratio` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| Attribute selector | `css-selector-attribute` | partial #1 #2 | partial #1 #2 | yes | partial #1 #2 #3 | **no** | **no** | #1: Partial. Can not be used with a class selector (`.test[class]`). Must be used solo (`[class]`) or with an element selector (`td[class]`).<br>#2: Partial. Only supports `[attr]`, `[attr=value]`, `[attr~=value]`, `[attr/=value]` syntaxes.<br>#3: Buggy. A `class="test"` in the HTML is prefixed `class="x_test"`, but an attribute selector stays unprefixed `[class="test"]`. |
+| Attribute selector | `css-selector-attribute` | partial #1 #2 | partial #1 #2 | partial #1 #2 #3 | partial #1 #2 #3 | **no** | **no** | #1: Partial. Can not be used with a class selector (`.test[class]`). Must be used solo (`[class]`) or with an element selector (`td[class]`).<br>#2: Partial. Only supports `[attr]`, `[attr=value]`, `[attr~=value]`, `[attr/=value]` syntaxes.<br>#3: Buggy. A `class="test"` in the HTML is prefixed `class="x_test"`, but an attribute selector stays unprefixed `[class="test"]`. |
 | backdrop-filter | `css-backdrop-filter` | **no** | **no** | yes | **no** | **no** | **no** |  |
 | background | `css-background` | yes | yes | yes | yes | partial #3 | partial #3 | #3: Partial. Only `background-color` values are supported. |
 | background-blend-mode | `css-background-blend-mode` | yes | yes | yes | yes | **no** | **no** |  |
@@ -88,10 +88,10 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | background-size | `css-background-size` | yes | yes | yes | yes | **no** #3 | **no** | #3: Background images size can be used in VML with the `size` attribute. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/size-attribute--fill--vml). |
 | block-size & inline-size | `css-block-inline-size` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | border | `css-border` | yes | yes | yes | yes | partial #1 #2 | partial #1 #2 | #1: Partial. A border can not be bigger than 8px.<br>#2: Buggy. Unreliable if used on a `<p>` or a `<div>`. |
-| border-image | `css-border-image` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| border-image | `css-border-image` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | border-inline & border-block | `css-border-inline-block` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| border-inline & border-block individual logical properties | `css-border-inline-block-individual` | **no** | **no** | partial #1 | **no** | **no** | **no** | #1: Partial. `border-<inline/block>-color` and `border-<inline/block>-width` does not work. |
-| border-inline & border-block longhand properties | `css-border-inline-block-longhand` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| border-inline & border-block individual logical properties | `css-border-inline-block-individual` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| border-inline & border-block longhand properties | `css-border-inline-block-longhand` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | border-radius | `css-border-radius` | yes | yes | yes | yes | **no** #1 | **no** #1 | #1: Round corners can be used in VML with the `RoundRect` element. See [buttons.cm](https://buttons.cm/) and [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/msdn-online-vml-roundrect-element). |
 | border-radius logical properties | `css-border-radius-logical` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | border-spacing | `css-border-spacing` | yes | yes | **no** | yes | **no** | **no** |  |
@@ -103,21 +103,21 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | Child combinator | `css-selector-child` | yes | yes | yes | yes | **no** | **no** |  |
 | clamp() | `css-function-clamp` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | clear | `css-clear` | partial #1 | yes | ? | yes | **no** | **no** | #1: Partial. Logical property values `inline-start` and `inline-end` are not supported. |
-| clip-path | `css-clip-path` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| clip-path | `css-clip-path` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | color-scheme CSS property | `css-color-scheme` | **no** | **no** | **no** | **no** | **no** | ? |  |
 | column-count | `css-column-count` | yes | yes | yes | yes | **no** | **no** |  |
-| conic-gradient() | `css-conic-gradient` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| CSS calc() function | `css-unit-calc` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| conic-gradient() | `css-conic-gradient` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| CSS calc() function | `css-unit-calc` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | css column properties | `css-column-layout-properties` | yes | yes | yes | yes | **no** | **no** |  |
 | CSS Nesting | `css-nesting` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| CSS Variables (Custom Properties) | `css-variables` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| CSS Variables (Custom Properties) | `css-variables` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | cursor | `css-cursor` | **no** | **no** #3 | **no** | **no** | ? | ? | #3: iOS assistive touch does not respond to cursor. |
 | display | `css-display` | yes | yes | yes | yes | partial #4 #5 | partial #4 #5 | #4: Buggy. `display:none` does not inherit to inner tables.<br>#5: Partial. Only supports `display:none` (but not on `<img>`). |
 | display:flex | `css-display-flex` | yes | yes | yes | yes | **no** | **no** |  |
 | display:grid | `css-display-grid` | yes | yes | yes | yes | **no** | **no** |  |
 | display:none | `css-display-none` | yes | yes | yes | yes | partial #1 #2 | partial #1 #2 | #1: Partial. Does not inherit onto nested `<table>` elements.<br>#2: Partial. Does not work when applied directly to an `<img>` element. |
 | empty-cells | `css-empty-cells` | yes | yes | yes | yes | **no** | **no** |  |
-| filter | `css-filter` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| filter | `css-filter` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | fit-content, min-content, max-content | `css-intrinsic-size` | partial #1 | partial #1 | yes | yes | **no** | **no** | #1: Partial. Supports `min-content` and `fit-content` only. |
 | flex-direction:column | `css-flex-direction` | **no** | yes | yes | yes | **no** | **no** |  |
 | flex-wrap: wrap | `css-flex-wrap` | yes | yes | yes | yes | **no** | **no** |  |
@@ -127,42 +127,42 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | font-size-adjust | `css-font-size-adjust` | yes | yes | yes | yes | **no** | **no** |  |
 | font-stretch | `css-font-stretch` | **no** | yes | yes | yes #1 | **no** | – | #1: Partial. Depends on the browser. There is currently a bug in Chrome/Edge where font-stretch does not work for variable fonts. |
 | font-weight | `css-font-weight` | yes | yes | yes | yes | partial #2 | partial #2 | #2: Partial support. `<number>` values between 0 and 599 are set as normal font weight. `<number>` values between 600 and 1000 are set as bold font weight. |
-| gap, column-gap, row-gap | `css-gap` | partial #1 | partial #1 | yes | partial #1 | **no** | **no** | #1: Partial. Supports column-gap for flexbox. |
+| gap, column-gap, row-gap | `css-gap` | partial #1 | partial #1 | partial #1 | partial #1 | **no** | **no** | #1: Partial. Supports column-gap for flexbox. |
 | General sibling combinator | `css-selector-general-sibling` | yes | yes | yes | yes | **no** | **no** |  |
-| grid-template-* properties | `css-grid-template` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| grid-template-* properties | `css-grid-template` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | height property | `css-height` | yes | yes | yes | yes | partial #2 | yes | #2: Partial. Not supported on `<body>`, `<span>`, `<div>` or `<p>` elements. |
 | hyphenate-character | `css-hyphenate-character` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | hyphenate-limit-chars | `css-hyphenate-limit-chars` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| hyphens | `css-hyphens` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| hyphens | `css-hyphens` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | inert | `css-inert-attribute` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | initial unit | `css-unit-initial` | yes | yes | yes | yes | **no** | **no** |  |
 | inline-size  | `css-inline-size` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | inset | `css-inset` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | justify-content | `css-justify-content` | yes | yes | yes | yes | **no** | **no** |  |
 | lang() | `css-pseudo-class-lang` | yes | yes | **no** | **no** | **no** | **no** |  |
-| lch(), oklch(), lab(), oklab() | `css-modern-color` | **no** | **no** | yes | **no** | **no** | ? |  |
+| lch(), oklch(), lab(), oklab() | `css-modern-color` | **no** | **no** | **no** | **no** | **no** | ? |  |
 | left, right, top, bottom | `css-left-right-top-bottom` | yes | yes | yes | yes | **no** | **no** |  |
 | letter-spacing | `css-letter-spacing` | yes | yes | yes | yes | partial #1 #2 | partial #1 | #1: Partial. Big negative values are rendered differently from CSS standards.<br>#2: Buggy. Values set in `em` are smaller than the expected render in CSS. See [#192](https://github.com/hteumeuleu/caniemail/issues/192). |
 | light-dark() | `css-function-light-dark` | ? | **no** | **no** | **no** | **no** | **no** |  |
 | line-height | `css-line-height` | yes | yes | yes | yes | partial #1 | partial #1 | #1: Buggy. `em` and `px` units behave weirdly. Use `mso-line-height-rule:exactly`. |
 | linear-gradient() | `css-linear-gradient` | **no** | **no** | **no** | **no** | **no** #1 | **no** | #1: Gradients can be created in VML using `type="gradient"` on a `<v:fill>`. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/web-workshop---how-to-use-vml-on-web-pages-----fill--element#gradient-fill). |
-| list-style | `css-list-style` | yes | yes | yes | yes | partial #2 | partial #2 | #2: Only `list-style-type` values are supported. |
-| list-style-image | `css-list-style-image` | **no** #2 | **no** #2 | yes | **no** #2 | **no** #1 | **no** #1 | #1: Not supported, but the proprietary `mso-bullet-image` property can be used instead on `<li>`. Outlook 2007 and 2010 only support `.ico` and `.gif` file formats.<br>#2: Not supported, but image values are supported through the `list-style` shorthand property. |
+| list-style | `css-list-style` | yes | yes | partial #3 | yes | partial #2 | partial #2 | #2: Only `list-style-type` values are supported.<br>#3: `list-style-image` values are not supported but the rest of the `list-style` property is kept. |
+| list-style-image | `css-list-style-image` | **no** #2 | **no** #2 | **no** | **no** #2 | **no** #1 | **no** #1 | #1: Not supported, but the proprietary `mso-bullet-image` property can be used instead on `<li>`. Outlook 2007 and 2010 only support `.ico` and `.gif` file formats.<br>#2: Not supported, but image values are supported through the `list-style` shorthand property. |
 | list-style-position | `css-list-style-position` | yes | yes | yes | yes | **no** #1 | **no** #1 | #1: Not supported, but the proprietary `mso-text-indent-alt` property can be used instead. |
-| margin | `css-margin` | partial #1 | partial #1 | yes | partial #1 | partial #1 #2 #3 #4 | partial #1 #2 #3 | #1: Partial. Negative values are not supported.<br>#2: Partial. Not supported on `<span>` and `<body>` elements.<br>#3: Buggy. `background-color` is included inside the `margin`.<br>#4: Partial. `auto` value is not supported. |
-| margin-block-start & margin-block-end | `css-margin-block-start-end` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| margin | `css-margin` | partial #1 | partial #1 | partial #1 | partial #1 | partial #1 #2 #3 #4 | partial #1 #2 #3 | #1: Partial. Negative values are not supported.<br>#2: Partial. Not supported on `<span>` and `<body>` elements.<br>#3: Buggy. `background-color` is included inside the `margin`.<br>#4: Partial. `auto` value is not supported. |
+| margin-block-start & margin-block-end | `css-margin-block-start-end` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | margin-inline & margin-block | `css-margin-inline-block` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| margin-inline-start & margin-inline-end | `css-margin-inline-start-end` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| margin-inline-start & margin-inline-end | `css-margin-inline-start-end` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | mask-image | `css-mask-image` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| max() | `css-function-max` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| max-block-size | `css-max-block-size` | **no** | yes | yes | **no** | **no** | **no** |  |
+| max() | `css-function-max` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| max-block-size | `css-max-block-size` | **no** | yes | **no** | **no** | **no** | **no** |  |
 | max-height property | `css-max-height` | yes | yes | yes | yes | **no** | **no** |  |
 | max-inline-size | `css-max-inline-size` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | max-width | `css-max-width` | yes | yes | yes | yes | partial #1 | partial #1 | #1: Partial. Only works on `<table>` elements. |
-| min() | `css-function-min` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| min() | `css-function-min` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | min-block-size | `css-min-block-size` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | min-height property | `css-min-height` | yes | yes | yes | yes | **no** | **no** |  |
-| min-inline-size | `css-min-inline-size` | **no** | yes | yes | **no** | **no** | **no** |  |
+| min-inline-size | `css-min-inline-size` | **no** | yes | **no** | **no** | **no** | **no** |  |
 | min-width property | `css-min-width` | yes | yes | yes | yes | **no** | **no** |  |
 | mix-blend-mode | `css-mix-blend-mode` | yes | yes | yes | yes | **no** | **no** |  |
 | object-fit | `css-object-fit` | yes | yes | yes | yes | **no** | **no** |  |
@@ -172,12 +172,12 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | outline | `css-outline` | yes | yes | yes | yes | **no** | **no** |  |
 | outline-offset | `css-outline-offset` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | overflow | `css-overflow` | partial #1 #4 | partial #4 | partial #4 | partial #4 | **no** | **no** | #1: Buggy. Cannot scroll through to hidden content.<br>#4: Partial. `overflow-block` & `overflow-inline` not supported. |
-| overflow-wrap | `css-overflow-wrap` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| overflow-wrap | `css-overflow-wrap` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | padding | `css-padding` | yes | yes | yes | yes | partial #1 #2 | partial #1 #2 | #1: Partial. Only supported on table cells.<br>#2: Buggy. Vertical padding will be the same for all cells of a same row, adopting the biggest value. |
-| padding-block-start & padding-block-end | `css-padding-block-start-end` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| padding-block-start & padding-block-end | `css-padding-block-start-end` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | padding-inline & padding-block | `css-padding-inline-block` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| padding-inline-start & padding-inline-end | `css-padding-inline-start-end` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| position | `css-position` | partial #2 | **no** | yes | partial #2 | **no** | **no** | #2: Partial. Supports `sticky` but not `relative`, `absolute` and `fixed`. |
+| padding-inline-start & padding-inline-end | `css-padding-inline-start-end` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| position | `css-position` | partial #2 | **no** | partial #2 | partial #2 | **no** | **no** | #2: Partial. Supports `sticky` but not `relative`, `absolute` and `fixed`. |
 | radial-gradient() | `css-radial-gradient` | **no** | **no** | **no** | **no** | **no** #1 | **no** | #1: Gradients can be created in VML using `type="gradientRadial"` on a `<v:fill>`. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/web-workshop---how-to-use-vml-on-web-pages-----fill--element#gradient-fill). |
 | rem unit | `css-unit-rem` | yes | yes | yes | yes | **no** | **no** |  |
 | resize | `css-resize` | **no** | **no** #1 | **no** #1 | **no** #1 | **no** | **no** | #1: `resize` property is stripped from style tag |
@@ -187,27 +187,27 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | shape-margin | `css-shape-margin` | **no** | **no** | yes | **no** | **no** | **no** |  |
 | shape-outside | `css-shape-outside` | **no** | **no** | yes | **no** | **no** | **no** |  |
 | system-ui, ui-serif, ui-sans-serif, ui-rounded, ui-monospace | `css-sytem-ui` | partial #1 | yes | yes | yes #2 | **no** | **no** | #1: Partial. Supports `system-ui` only.<br>#2: Partial. Depends on browser support. `system-ui` works in all browsers. `ui-serif`, `ui-sans-serif`, `ui-rounded` and `ui-monospace` are supported on all browsers on iOS and Safari on MacOS. |
-| tab-size | `css-tab-size` | **no** | yes | yes | yes #2 | **no** | **no** | #2: Supports `tab-size` but strips the tab character `&#0009;` |
-| table-layout | `css-table-layout` | yes | yes | yes | yes | **no** | **no** |  |
+| tab-size | `css-tab-size` | **no** | yes | yes #2 | yes #2 | **no** | **no** | #2: Supports `tab-size` but strips the tab character `&#0009;` |
+| table-layout | `css-table-layout` | yes | yes | **no** #1 | yes | **no** | **no** | #1: Not supported. All tables are forced to `table-layout:fixed`. |
 | text-align | `css-text-align` | partial #3 | yes | yes | yes #4 | partial #1 #3 | partial #1 #3 | #1: Partial. Flow-relative values `start` and `end` are not supported.<br>#3: Partial. Doesn't support the `match-parent` value.<br>#4: Support of the `match-parent` value depends on browser support. |
 | text-align-last | `css-text-align-last` | **no** | **no** | **no** | **no** | **no** | – |  |
 | text-decoration | `css-text-decoration` | yes | yes | yes | yes | partial #2 #3 | partial #2 #3 | #2: Partial. Not supported with multiple values.<br>#3: Partial. `overline` is not supported. |
-| text-decoration-color | `css-text-decoration-color` | yes | yes | partial #1 | yes | **no** #2 | **no** #2 | #1: Supported with prefix `-webkit-`.<br>#2: Not supported, but the proprietary `text-underline-color` property can be used instead. |
+| text-decoration-color | `css-text-decoration-color` | yes | yes | yes | yes | **no** #2 | **no** #2 | #2: Not supported, but the proprietary `text-underline-color` property can be used instead. |
 | text-decoration-line | `css-text-decoration-line` | yes | yes | yes | yes | **no** | **no** |  |
 | text-decoration-skip-ink | `css-text-decoration-skip-ink` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | text-decoration-style | `css-text-decoration-style` | yes | yes | yes | yes | **no** | **no** |  |
-| text-decoration-thickness | `css-text-decoration-thickness` | **no** | **no** | yes | **no** | **no** #2 | **no** #2 | #2: Not supported, but the proprietary `text-underline-style` property can be used instead with the keyword value `thick`. |
+| text-decoration-thickness | `css-text-decoration-thickness` | **no** | **no** | **no** | **no** | **no** #2 | **no** #2 | #2: Not supported, but the proprietary `text-underline-style` property can be used instead with the keyword value `thick`. |
 | text-emphasis | `css-text-emphasis` | **no** | yes | yes | yes | **no** | **no** |  |
 | text-emphasis-position | `css-text-emphasis-position` | **no** | **no** | yes | **no** | **no** | **no** |  |
 | text-justify | `css-text-justify` | **no** #1 | **no** #1 | **no** #1 | partial #2 | partial #3 | **no** #5 | #1: Buggy. `text-justify` is stripped<br>#2: Partial. Depends on browser support<br>#3: Partial. `text-justify` is stripped except when the value is `inter-character`<br>#5: Buggy. `text-justify` values `none`, `inter-word` and `distribute` are replaced with `inter-ideograph` |
-| text-orientation | `css-text-orientation` | yes | yes | **no** | yes | **no** | **no** |  |
+| text-orientation | `css-text-orientation` | yes | yes | yes | yes | **no** | **no** |  |
 | text-overflow | `css-text-overflow` | yes | yes | yes | yes | **no** | **no** |  |
-| text-shadow | `css-text-shadow` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| text-shadow | `css-text-shadow` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | text-transform | `css-text-transform` | yes | yes | yes | yes | partial #1 | partial #1 | #1: Partial. `lowercase` value is not supported. |
 | text-underline-offset | `css-text-underline-offset` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | text-underline-position | `css-text-underline-position` | yes | partial #1 | **no** | yes | **no** | **no** | #1: Partial. Supports `under` but not `right` and `left` |
 | text-wrap | `css-text-wrap` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| transform | `css-transform` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| transform | `css-transform` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | transition | `css-transition` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | Universal selector * | `css-selector-universal` | yes | yes | yes | yes | **no** | **no** |  |
 | user-select | `css-user-select` | **no** | **no** #3 | **no** #3 | **no** #3 | **no** | **no** | #3: Property is stripped from style tag |
@@ -216,7 +216,7 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | vmax unit | `css-unit-vmax` | yes | yes | yes | yes | **no** | **no** |  |
 | vmin unit | `css-unit-vmin` | yes | yes | yes | yes | **no** | **no** |  |
 | vw unit | `css-unit-vw` | yes | yes | yes | yes #1 | **no** | **no** | #1: The HTML of the email message is embedded directly on the webmail (not in an <iframe>) and may not fill the full viewport's width. In this case, the vw values are relevant to the viewport (browser window) not the email message. |
-| white-space | `css-white-space` | yes #2 | yes #2 | yes #2 | yes | **no** | **no** | #2: Partial. `pre` value is not supported. |
+| white-space | `css-white-space` | yes #2 | yes #2 | yes | yes | **no** | **no** | #2: Partial. `pre` value is not supported. |
 | white-space-collapse | `css-white-space-collapse` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | widows | `css-widows` | yes | yes | yes | yes | **no** | **no** |  |
 | width property | `css-width` | yes | yes | yes | yes | partial #1 | yes | #1: Partial. Not supported on `<body>`, `<span>`, `<div>`, `<p>` or `<img>` elements. |
@@ -229,25 +229,25 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | <acronym> element | `html-acronym` | yes | yes | yes | yes | **no** #1 | **no** #1 | #1: Buggy. `title` attribute is removed but keeps `<acronym>` tag. |
 | <audio> element | `html-audio` | **no** #4 | **no** #4 | **no** | **no** #4 | **no** | **no** | #4: The `<audio>` element is supported, but the video can not play due to a strict Content Security Policy. |
 | <base> | `html-base` | **no** | partial #1 #2 | partial #1 | partial #1 | yes | **no** | #1: Buggy. The element is removed but URLs are turned into links with `href` attribute.<br>#2: Buggy. URLs are computed based on the first `<base>` element found in the `<body>`. |
-| <bdi> element | `html-bdi` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| <bdi> element | `html-bdi` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | <body> element | `html-body` | partial #1 | partial #1 | **no** | partial #1 | yes | yes | #1: Partial. Replaced by a `<div>` with supported attributes. |
 | <button type="reset"> element | `html-button-reset` | yes | **no** | yes | yes | **no** | **no** |  |
 | <button type="submit"> element | `html-button-submit` | yes | **no** | **no** | **no** | **no** | **no** |  |
 | <dfn> element | `html-dfn` | yes | yes | yes | yes | partial #1 | partial #1 | #1: Partial. The `title` attribute is removed. |
-| <dialog> element | `html-dialog` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| <form> element | `html-form` | yes | yes | **no** | partial #6 | **no** | **no** | #6: Not supported. The `<form>` is there but values are not submitted. |
+| <dialog> element | `html-dialog` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| <form> element | `html-form` | yes | yes | partial #6 | partial #6 | **no** | **no** | #6: Not supported. The `<form>` is there but values are not submitted. |
 | <input type="checkbox"> element | `html-input-checkbox` | yes | yes | yes | yes | **no** | **no** |  |
 | <input type="hidden"> element | `html-input-hidden` | yes | yes | yes | yes | **no** | **no** |  |
 | <input type="radio"> element | `html-input-radio` | yes | yes | yes | yes | **no** | **no** |  |
 | <input type="reset"> element | `html-input-reset` | yes | yes | yes | yes | **no** | **no** |  |
 | <input type="submit"> element | `html-input-submit` | yes | yes | **no** | **no** | **no** | **no** |  |
 | <input type="text"> element | `html-input-text` | **no** #3 | yes | yes | yes | **no** | **no** | #3: Buggy. A number of Android clients will not show the keyboard when the input is clicked. Copy and pasting text works. |
-| <link> element | `html-link` | **no** | **no** | yes | **no** | yes | yes |  |
-| <marquee> element | `html-marquee` | yes | yes | yes | partial #3 | **no** | **no** | #3: The `<marquee>` element is supported but not the `behavior` or `direction` attributes. |
+| <link> element | `html-link` | **no** | **no** | **no** | **no** | yes | yes |  |
+| <marquee> element | `html-marquee` | yes | yes | partial #3 | partial #3 | **no** | **no** | #3: The `<marquee>` element is supported but not the `behavior` or `direction` attributes. |
 | <meter> element | `html-meter` | yes | yes | yes | yes | **no** | **no** |  |
-| <object> element | `html-object` | **no** | **no** | partial #1 | **no** | **no** | **no** | #1: Partial support. Does not support Videos resources. |
-| <picture> element | `html-picture` | **no** | **no** | yes | **no** | **no** | **no** |  |
-| <progress> element | `html-progress` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| <object> element | `html-object` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| <picture> element | `html-picture` | **no** | **no** | **no** | **no** | **no** | **no** |  |
+| <progress> element | `html-progress` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | <rp> element | `html-rp` | yes | yes | yes | yes | **no** | **no** |  |
 | <rt> element | `html-rt` | yes | yes | yes | yes | **no** | **no** |  |
 | <ruby> element | `html-ruby` | yes | yes | yes | yes | **no** | **no** |  |
@@ -255,29 +255,29 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | <style> element | `html-style` | yes | yes | yes | yes | partial #4 | partial #4 | #4: Buggy. `<style>` elements need to be declared before their rules are used. |
 | <textarea> element | `html-textarea` | **no** #3 | yes | yes | yes | **no** | **no** | #3: Buggy. A number of android clients will not show the keyboard when the input is clicked.  Copy and pasting text works. |
 | <ul>, <ol> and <dl> | `html-lists` | partial #1 | partial #1 | partial #1 | partial #1 | partial #1 #2 | partial #1 #2 | #1: Partial. The `reversed` attribute on `<ol>` is not supported.<br>#2: Partial. Setting the `value` attribute to an `<li>` within an `<ol>` results in a different behaviour in comparison to browsers. The `<ol>` tag is closed before the `<li value="">`. A new `<ol>` is added with the `start` attribute on it set to the value of the `value` attribute of the `<li>`. |
-| <video> element | `html-video` | **no** #8 | **no** #8 | yes | **no** #8 | **no** | **no** | #8: The `<video>` element is supported, but the video can not play due to a strict Content Security Policy. |
+| <video> element | `html-video` | **no** #8 | **no** #8 | yes #11 | **no** #8 | **no** | **no** | #8: The `<video>` element is supported, but the video can not play due to a strict Content Security Policy.<br>#11: Partial support. The video can be played by doing a right click and play. But `autoplay` and `controls` are not supported. |
 | <wbr> element | `html-wbr` | yes | yes | yes | yes | **no** | **no** |  |
 | align attribute | `html-align` | yes | yes | partial #3 | yes | yes | yes | #3: Partial. `left` and `right` do not work on `<table>` elements. Use `float:left` or `float:right` styles instead. |
 | aria-describedby attribute | `html-aria-describedby` | yes | yes | yes | yes | **no** | **no** |  |
 | aria-hidden attribute | `html-aria-hidden` | yes | yes | yes | yes | yes | **no** |  |
 | aria-label attribute | `html-aria-label` | yes | yes | yes | yes | yes | **no** |  |
 | aria-labelledby attribute | `html-aria-labelledby` | yes | yes | yes | **no** #2 | **no** #1 | **no** | #1: Buggy. `id` is removed.<br>#2: Buggy. `id` prefix mismatched. The `id` value is prefixed but not the `aria-labelledby` value. |
-| aria-live attribute | `html-aria-live` | **no** | **no** | yes | **no** | partial #2 | **no** | #2: Code isn't stripped but can't trigger a live change. |
+| aria-live attribute | `html-aria-live` | **no** | **no** | **no** | **no** | partial #2 | **no** | #2: Code isn't stripped but can't trigger a live change. |
 | background attribute | `html-background` | yes | yes | yes | yes | partial #2 | **no** | #2: Partial. Only supported on the `<body>` element. |
 | color-scheme meta tag | `html-meta-color-scheme` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | command and commandfor attributes | `html-command-attribute` | **no** | ? | **no** | **no** | **no** | **no** |  |
 | dir attribute | `html-dir` | yes | yes | yes | yes | partial #3 | partial #3 | #3: Buggy on anchor `<a>` tags. |
-| Embedded <svg> image | `html-svg` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| Embedded <svg> image | `html-svg` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | height attribute | `html-height` | yes | yes | yes | yes | partial #1 #2 | yes | #1: Buggy. Percentage width on `<img>` elements are based on the physical file's width, not on the parent element's width.<br>#2: Buggy. Sizes set in attributes don't scale in 120 dpi mode. |
 | hidden attribute | `html-hidden` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | HTML5 doctype | `html-doctype` | yes | yes | yes | yes | **no** #2 | yes | #2: Not supported. The HTML5 doctype has no impact here. |
-| HTML5 semantics | `html-semantics` | partial #1 #4 | partial #1 #4 | yes | partial #1 #4 | **no** | **no** | #1: Partial. Only `<time>` is supported.<br>#4: Unsupported opening and closing tags are stripped. |
+| HTML5 semantics | `html-semantics` | partial #1 #4 | partial #1 #4 | partial #1 #4 | partial #1 #4 | **no** | **no** | #1: Partial. Only `<time>` is supported.<br>#4: Unsupported opening and closing tags are stripped. |
 | Image maps | `html-image-maps` | yes | yes | yes | yes | yes | **no** |  |
-| loading attribute | `html-loading-attribute` | **no** | **no** | yes #1 | **no** | **no** | **no** | #1: The `loading` attribute is supported, but not confirmed whether it works according to spec. |
+| loading attribute | `html-loading-attribute` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | popover attribute | `html-popover` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| required attribute | `html-required` | yes | yes | yes | **no** | **no** | **no** |  |
+| required attribute | `html-required` | yes | yes | **no** | **no** | **no** | **no** |  |
 | role attribute | `html-role` | yes | yes | yes | yes | yes #1 | **no** | #1: Not live tested, only looked at processed code on Litmus. |
-| srcset and sizes attributes | `html-srcset` | **no** | **no** | yes | **no** | **no** | **no** |  |
+| srcset and sizes attributes | `html-srcset` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | target attribute | `html-target` | partial #3 | partial #3 | partial #3 | **no** #1 | partial #3 | partial #3 | #1: Not supported. `target="_blank"` is forced on all links.<br>#3: The attribute is supported but links always open in a new window anyway. |
 | width attribute | `html-width` | yes | yes | yes | yes | partial #1 #2 | yes | #1: Buggy. Percentage width on `<img>` elements are based on the physical file's width, not on the parent element's width.<br>#2: Buggy. Sizes set in attributes don't scale in 120 dpi mode. |
 | Animated PNG image format | `image-apng` | **no** | yes | yes | yes | **no** | **no** |  |
@@ -285,12 +285,11 @@ Codes: **no** = not supported, **partial** = see note. Platforms: Outlook Androi
 | Base 64 image format | `image-base64` | yes | yes | yes | yes | partial #1 | **no** | #1: Partial: Does not render Base 64 gif format. |
 | GIF image format | `image-gif` | yes | yes | yes | yes | partial #1 #2 | yes | #1: Partial: Does not support animated gif images.<br>#2: Partial: With an Office 365 account, it plays the animation 3 times then stops and shows a play button to reactivate the animation. |
 | HDR image format | `image-hdr` | **no** | **no** | **no** | **no** | **no** | **no** |  |
-| HEIF image format | `image-heif` | **no** | yes | **no** | **no** | **no** | **no** |  |
+| HEIF image format | `image-heif` | **no** | yes | yes | **no** | **no** | **no** |  |
 | ICO image format | `image-ico` | yes | yes | yes | yes | **no** | yes |  |
-| SVG image format | `image-svg` | yes | yes | **no** | yes | yes | yes |  |
 | TIFF image format | `image-tiff` | **no** | yes | yes | **no** | **no** | yes |  |
-| Video as Image Assets | `image-mp4` | **no** | yes | yes | yes #1 | **no** | **no** | #1: Only supported in Safari. |
-| webP image format | `image-webp` | yes | yes | **no** | yes #2 | **no** | yes #3 | #2: Partial. Webmail rendering depends on browser support.<br>#3: Partial. Does not support animation. |
+| Video as Image Assets | `image-mp4` | **no** | yes | **no** | yes #1 | **no** | **no** | #1: Only supported in Safari. |
+| webP image format | `image-webp` | yes | yes | yes | yes #2 | **no** | yes #3 | #2: Partial. Webmail rendering depends on browser support.<br>#3: Partial. Does not support animation. |
 | AMP for Email | `amp` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 | BIMI | `bimi` | **no** | **no** | **no** | **no** | **no** | **no** |  |
 

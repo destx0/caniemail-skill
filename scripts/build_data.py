@@ -137,6 +137,33 @@ def load_nicenames(path):
     return out
 
 
+def _deep_sort(v):
+    if isinstance(v, dict):
+        return {k: _deep_sort(v[k]) for k in sorted(v)}
+    if isinstance(v, list):
+        return [_deep_sort(x) for x in v]
+    return v
+
+
+def sorted_features(features):
+    """Sort every key for stable diffs, EXCEPT the version keys in stats[family][platform]: those keep
+    upstream order (oldest -> newest), because the last one is the latest tested version. Sorting them
+    as strings would put "5.1" after "12.2"."""
+    out = {}
+    for slug in sorted(features):
+        rec = {}
+        for k in sorted(features[slug]):
+            v = features[slug][k]
+            if k == "stats" and isinstance(v, dict):
+                rec[k] = {fam: ({p: dict(vers) if isinstance(vers, dict) else vers for p, vers in sorted(plats.items())}
+                                if isinstance(plats, dict) else plats)
+                          for fam, plats in sorted(v.items())}
+            else:
+                rec[k] = _deep_sort(v)
+        out[slug] = rec
+    return out
+
+
 def as_list(v):
     if v is None or v == "":
         return []
@@ -279,7 +306,7 @@ def main():
     data = os.path.join(SKILL, "data")
     os.makedirs(data, exist_ok=True)
     with open(os.path.join(data, "features.json"), "w", encoding="utf-8") as f:
-        json.dump(features, f, ensure_ascii=False, indent=0, sort_keys=True)
+        json.dump(sorted_features(features), f, ensure_ascii=False, indent=0)
     with open(os.path.join(data, "clients.json"), "w", encoding="utf-8") as f:
         json.dump(clients, f, ensure_ascii=False, indent=1, sort_keys=True)
 
