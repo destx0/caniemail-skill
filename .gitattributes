@@ -1,0 +1,8 @@
+# Check out with LF everywhere (also on Windows) so data files, tests and the release zip are identical.
+* text=auto eol=lf
+# Upstream test emails are kept byte-for-byte.
+data/caniemail-tests/** -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.gif binary

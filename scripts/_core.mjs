@@ -1,7 +1,7 @@
 // Shared core for the caniemail skill scripts: data loading, client targeting, support
 // lookup, severity model and input loading (HTML or MJML). Node port of _core.py.
 import { spawnSync } from "node:child_process";
-import { accessSync, constants, existsSync, readFileSync } from "node:fs";
+import { accessSync, constants, existsSync, readFileSync, readSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -377,6 +377,29 @@ export function which(cmd) {
   return null;
 }
 
+/** Read all of stdin as UTF-8. readFileSync(0) is unreliable on Windows (EOF/EAGAIN on pipes and consoles),
+ * so read in chunks and treat those errors as end of input / retry. */
+export function readStdin() {
+  const chunks = [];
+  const buf = Buffer.alloc(1 << 16);
+  for (;;) {
+    let n;
+    try {
+      n = readSync(0, buf, 0, buf.length, null);
+    } catch (e) {
+      if (e.code === "EAGAIN") {
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10); // non-blocking pipe: wait, retry
+        continue;
+      }
+      if (e.code === "EOF") break;
+      throw e;
+    }
+    if (n === 0) break;
+    chunks.push(Buffer.from(buf.subarray(0, n)));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 /** Return [html, meta]. Reads '-' from stdin. .mjml files are compiled with the MJML CLI. */
 export function loadInput(p) {
   let src;
@@ -384,7 +407,7 @@ export function loadInput(p) {
   // Python's text mode turns \r\n and \r into \n; do the same so offsets/sizes match.
   const universal = (t) => t.replace(/\r\n?/g, "\n");
   if (p === "-") {
-    src = universal(readFileSync(0, "utf8"));
+    src = universal(readStdin());
     isMjml = src.trimStart().startsWith("<mjml");
   } else {
     src = universal(readFileSync(p, "utf8"));

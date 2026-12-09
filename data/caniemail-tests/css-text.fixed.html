@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <!--[if mso]><xml>
+  <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+  <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+  </xml><![endif]-->
+  <title>Advanced Text CSS</title>
+  </head>
+<body class="body" style="font-size:12px; font-family:sans-serif">
+
+<div class="text-styles ws-nowrap" style="margin:10px; border:1px solid black; padding:10px; white-space:nowrap">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">white-space: nowrap;</h2>
+    <div class="ws-nowrap" style="white-space:nowrap; background:orange; border:purple 10px solid; padding:10px; margin:10px; max-width:75px">
+      The quick brown fox
+                jumps over
+      the lazy rebellious
+    </div>
+  </div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">white-space: pre;</h2>
+    <div class="ws-pre" style="white-space:pre; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox
+                jumps over
+      the lazy rebellious
+    </div>
+</div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">white-space: normal;</h2>
+    <div class="ws-normal" style="white-space:normal; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox
+                jumps over
+      the lazy rebellious
+    </div>
+</div>
+
+
+<div class="text-styles text-overflow-ellipsis" style="margin:10px; border:1px solid black; padding:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:75px; max-height:75px">
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+</div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">&lt;strike&gt;<strike>XXX</strike>&lt;/strike&gt;</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">&lt;del&gt;<del>XXX</del>&lt;/del&gt;</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">&lt;s&gt;<s>XXX</s>&lt;/s&gt;</div>
+
+<h1 style="margin:0; padding:10px; background:#dddddd">font declaration</h1>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">font-family: monospace; font-size: 22px;</h2>
+    <div class="font-longhand-1" style="font-family:monospace; font-size:22px; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox jumps over the lazy rebellious dog
+    </div>
+</div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">font: 22px monospace;</h2>
+    <div class="font-shorthand-1" style="font:22px monospace; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox jumps over the lazy rebellious dog
+    </div>
+</div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">  font-family: monospace;
+    font-size: 22px;
+    line-height: 150%;
+    font-style: italic;
+    font-variant: small-caps;
+    font-weight: bold;
+</h2>
+    <div class="font-longhand-2" style="font-family:monospace; font-size:22px; line-height:150%; font-style:italic; font-variant:small-caps; font-weight:bold; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox jumps over the lazy rebellious dog
+    </div>
+</div>
+
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">font: italic small-caps bold 22px/150% monospace;</h2>
+    <div class="font-shorthand-2" style="font:italic small-caps bold 22px/150% monospace; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      The quick brown fox jumps over the lazy rebellious dog
+    </div>
+</div>
+
+<h1 style="margin:0; padding:10px; background:#dddddd">text decoration</h1>
+
+<div class="text-styles under" style="margin:10px; border:1px solid black; padding:10px; text-decoration:underline red">text-decoration: underline red;</div>
+<div class="text-styles over" style="margin:10px; border:1px solid black; padding:10px; text-decoration:wavy overline red">text-decoration: wavy overline red;</div>
+<div class="text-styles singleline" style="margin:10px; border:1px solid black; padding:10px; text-decoration:line-through red">text-decoration: line-through;</div>
+<div class="text-styles doubleline" style="margin:10px; border:1px solid black; padding:10px; text-decoration:double line-through red">text-decoration: double line-through;</div>
+<div class="text-styles dottedline" style="margin:10px; border:1px solid black; padding:10px; text-decoration:dotted line-through red">text-decoration: dotted line-through;</div>
+<div class="text-styles plain" style="margin:10px; border:1px solid black; padding:10px; text-decoration:none">text-decoration: none;</div>
+<div class="text-styles underover" style="margin:10px; border:1px solid black; padding:10px; text-decoration:dashed underline overline red">text-decoration: dashed underline overline;</div>
+<div class="text-styles blink" style="margin:10px; border:1px solid black; padding:10px; text-decoration:blink">text-decoration: blink;</div>
+
+<h1 style="margin:0; padding:10px; background:#dddddd">font variant</h1>
+<div class="text-styles normal-caps" style="margin:10px; border:1px solid black; padding:10px; font-variant:normal">FONT-VARIANT: NORMAL</div>
+<div class="text-styles small-caps" style="margin:10px; border:1px solid black; padding:10px; font-variant:small-caps">font-variant: small-caps</div>
+<div class="text-styles petite-caps" style="margin:10px; border:1px solid black; padding:10px; font-variant:petite-caps">font-variant: petite-caps</div>
+
+<h1 style="margin:0; padding:10px; background:#dddddd">writing mode</h1>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">writing-mode: horizontal-tb</h2>
+    <div class="text-styles horizontal-tb" style="writing-mode:horizontal-tb; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">1</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">2</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">3</div>
+    </div>
+</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">writing-mode: vertical-lr</h2>
+    <div class="text-styles vertical-lr" style="writing-mode:vertical-lr; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">1</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">2</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">3</div>
+    </div>
+</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">writing-mode: vertical-rl</h2>
+    <div class="text-styles vertical-rl" style="writing-mode:vertical-rl; background:orange; border:purple 10px solid; padding:10px; margin:10px">
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">1</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">2</div>
+      <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px">3</div>
+    </div>
+</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">letter-spacing:10px</h2>
+  <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px; letter-spacing:10px">div. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</div>
+  <span style="letter-spacing:10px;">span. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</span>
+  <p style="letter-spacing:10px;">p. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+    <tr>
+      <td style="letter-spacing:10px;">td. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</td>
+    </tr>
+  </table>
+</div>
+<div class="text-styles" style="margin:10px; border:1px solid black; padding:10px">
+  <h2 style="margin:0; padding:0; font-weight:normal; font-size:12px; font-family:sans-serif">letter-spacing:-10px</h2>
+  <div style="background:orange; border:purple 10px solid; padding:10px; margin:10px; letter-spacing:-10px">div. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</div>
+  <span style="letter-spacing:-10px;">span. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</span>
+  <p style="letter-spacing:-10px;">p. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+    <tr>
+      <td style="letter-spacing:-10px;">td. Lorem ipsum dolor sit amet, consectetur adipisicing elit.</td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

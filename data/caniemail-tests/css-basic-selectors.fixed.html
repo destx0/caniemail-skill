@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <!--[if mso]><xml>
+  <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+  <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+  </xml><![endif]-->
+  <title>Basic selectors</title>
+  <style>
+h1, h2, h3, p{font-size:16px; font-size:16px; margin:0; font-weight:normal;}
+input{max-width:4em}
+
+
+
+
+.★{background:green}
+#★{background:green}
+
+#1{background:green}
+.&{background:green}
+#&{background:green}
+*{border:2px dashed purple}
+
+strong, b{background:green;font-weight:normal;}
+
+
+
+i + div{background:green;}
+i ~ .sibling{background:green;}
+
+
+
+[class~="value1"]{background:green;}
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+<h1 style="font-size:16px; font-size:16px; margin:0; font-weight:normal; background:green"> !important</h1>
+<div class="class" style="background:green">.class</div>
+<div id="id" style="background:green">#id</div>
+<div class="★">.★</div>
+<div class="★">#★</div>
+<div class="1" style="background:green">.1</div>
+<div class="1" style="background:green">#1</div>
+<div class="&">.&</div>
+<div class="&">#&</div>
+<div>* - border:2px dashed purple</div>
+<p style="font-size:16px; font-size:16px; margin:0; font-weight:normal; background:green">element</p>
+<div><strong style="background:green; font-weight:normal">element,element</strong></div>
+<div><em style="background:green; font-style:normal">element element</em></div>
+<div><font><span style="background:green">element>element</span></font> <font><u><span>not this one</span></u></font></div>
+<i style="float:left"></i><div>element+element</div>
+<div class="sibling">element1~.class</div>
+<div title="attribute" style="background:green">[attribute]</div>
+<div rebel style="background:green">fake [attribute]</div>
+<div class="attribute" style="background:green">[attribute=value]</div>
+<div class="xxx value1 xxx">[attribute~=value]</div>
+<div class="value2-xxx" style="background:green">[attribute|=value]</div>
+<div class="value3 xxx" style="background:green">[attribute^=value]</div>
+<div class="xxx-value4" style="background:green">[attribute$=value]</div>
+<div class="xxxabcdexxx" style="background:green">[attribute*=value]</div>
+
+</body>
+</html>

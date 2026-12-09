@@ -33,6 +33,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _core  # noqa: E402,F401  (switches stdio to UTF-8 on Windows)
 
 
 # --------------------------------------------------------------------------- front matter
@@ -179,7 +180,8 @@ def fetch_email_bugs():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if not token and shutil.which("gh"):
         try:
-            token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10).stdout.strip() or None
+            token = subprocess.run([shutil.which("gh"), "auth", "token"], capture_output=True, text=True,
+                                   timeout=10).stdout.strip() or None
         except Exception:  # noqa: BLE001
             token = None
     while True:
@@ -305,9 +307,9 @@ def main():
 
     data = os.path.join(SKILL, "data")
     os.makedirs(data, exist_ok=True)
-    with open(os.path.join(data, "features.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(data, "features.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(sorted_features(features), f, ensure_ascii=False, indent=0)
-    with open(os.path.join(data, "clients.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(data, "clients.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(clients, f, ensure_ascii=False, indent=1, sort_keys=True)
 
     tests_src, tests_dst = os.path.join(src, "tests"), os.path.join(data, "caniemail-tests")
@@ -322,17 +324,18 @@ def main():
     if not no_bugs:
         try:
             bugs = fetch_email_bugs()
-            with open(bugs_path, "w", encoding="utf-8") as f:
+            with open(bugs_path, "w", encoding="utf-8", newline="") as f:
                 json.dump(bugs, f, ensure_ascii=False, indent=0)
         except Exception as e:  # noqa: BLE001
             print(f"warning: could not fetch email-bugs ({e}); keeping existing file", file=sys.stderr)
 
     commit = ""
     try:
-        commit = subprocess.run(["git", "-C", src, "log", "-1", "--format=%H %cs"], capture_output=True, text=True).stdout.strip()
+        commit = subprocess.run(["git", "-C", src, "log", "-1", "--format=%H %cs"], capture_output=True, text=True,
+                                encoding="utf-8").stdout.strip()
     except Exception:  # noqa: BLE001
         pass
-    with open(os.path.join(data, "SOURCE.json"), "w") as f:
+    with open(os.path.join(data, "SOURCE.json"), "w", encoding="utf-8", newline="") as f:
         json.dump({"caniemail_repo": "https://github.com/hteumeuleu/caniemail", "caniemail_commit": commit,
                    "email_bugs_repo": "https://github.com/hteumeuleu/email-bugs",
                    "built": datetime.date.today().isoformat(), "features": len(features)}, f, indent=1)
@@ -344,17 +347,17 @@ def main():
     import caniemail
     refs = os.path.join(SKILL, "references")
     os.makedirs(os.path.join(refs, "clients"), exist_ok=True)
-    with open(os.path.join(refs, "support-tiers.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(refs, "support-tiers.md"), "w", encoding="utf-8", newline="") as f:
         f.write(caniemail.render_tiers_markdown())
     guides = core._load("client-guides.json")
     bugs = core.email_bugs()
     covered = set()
     for key, fams in GUIDE_FAMILIES.items():
         covered |= set(fams)
-        with open(os.path.join(refs, "clients", f"{key}.md"), "w", encoding="utf-8") as f:
+        with open(os.path.join(refs, "clients", f"{key}.md"), "w", encoding="utf-8", newline="") as f:
             f.write(render_client_md(core, key, fams, guides, bugs))
     regional = sorted({fam for fam, _ in core.all_client_pairs()} - covered)
-    with open(os.path.join(refs, "clients", "regional-and-others.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(refs, "clients", "regional-and-others.md"), "w", encoding="utf-8", newline="") as f:
         f.write(render_client_md(core, "_regional", regional, guides, bugs))
 
     posts = os.path.join(src, "_posts")
@@ -371,7 +374,7 @@ def main():
             if m:
                 url = f"https://www.caniemail.com/news/{m.group(1)}-{m.group(2)}-{m.group(3)}-{m.group(4)}/"
                 lines.append(f"- {m.group(1)}-{m.group(2)}-{m.group(3)} [{t.group(1) if t else m.group(4)}]({url})")
-        with open(os.path.join(refs, "caniemail-news.md"), "w", encoding="utf-8") as f:
+        with open(os.path.join(refs, "caniemail-news.md"), "w", encoding="utf-8", newline="") as f:
             f.write("\n".join(lines) + "\n")
     print(f"wrote {len(features)} features, {len(clients['families'])} client families, "
           f"{len(bugs)} email-bugs, client guides for {len(GUIDE_FAMILIES) + 1} groups")

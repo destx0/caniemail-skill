@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]--></head>
+<head>
+    <meta charset="UTF-8">
+    <title>@supports in emails</title>
+    <style type="text/css">
+        body { font:1em sans-serif; }
+        
+
+        @supports (display:flex) {
+            .test1 { background:#2ecc40 !important; }
+        }
+
+        @supports not (display:flex) {
+            .test2 { background:#2ecc40 !important; }
+        }
+
+        @supports (background-attachment:fixed) {
+            .test3 { background:#2ecc40 !important; }
+        }
+
+        @supports (font-synthesis:none) {
+            .test8 { background:#2ecc40 !important; }
+        }
+
+        @supports (position:fixed) {
+            .test9 { background:#2ecc40 !important; }
+        }
+
+        @media (-webkit-transform-3d) {
+            .test4 { background:#2ecc40 !important; }
+        }
+
+        @media (-webkit-transform-2d) {
+            .test5 { background:#2ecc40 !important; }
+        }
+
+        @media (-webkit-transition) {
+            .test6 { background:#2ecc40 !important; }
+        }
+
+        @media (-webkit-animation) {
+            .test7 { background:#2ecc40 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="test" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        default
+    </div>
+    <div class="test test2" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @supports not (display:flex)
+    </div>
+    <div class="test test1" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @supports (display:flex)
+    </div>
+    <div class="test test3" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @supports (background-attachment: fixed)
+    </div>
+    <div class="test test8" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd; font-synthesis:none">
+        @supports (font-synthesis:none)
+    </div>
+    <div class="test test9" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @supports (position:fixed)
+    </div>
+    <div class="test test4" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @media (-webkit-transform-3d)
+    </div>
+    <div class="test test5" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @media (-webkit-transform-2d)
+    </div>
+    <div class="test test6" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @media (-webkit-transition)
+    </div>
+    <div class="test test7" style="display:inline-block; width:100px; height:100px; margin:10px; padding:10px; vertical-align:bottom; text-align:left; font:bold 14px sans-serif; background:#ddd">
+        @media (-webkit-animation)
+    </div>
+</body>
+</html>

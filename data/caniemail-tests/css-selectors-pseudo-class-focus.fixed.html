@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+	<head>
+<meta name="x-apple-disable-message-reformatting">
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>focus:visible & focus-within</title>
+		<style>
+			
+
+			
+
+			
+
+			
+
+			
+
+			input:focus-visible,
+			select:focus-visible,
+			button:focus-visible {
+				border: 2px dashed crimson;
+			}
+
+			
+
+			.button:focus-visible {
+					border: 2px dashed blue;
+			}
+
+			form:focus-within {
+				background-color: hotpink;
+				font-weight: bold;
+			}
+			.form:focus-within {
+				background-color: goldenrod;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+
+	<body>
+
+		<tr>
+			<td style="text-align:center;">
+				<table role="presentation" style="margin:0 auto;">
+
+					<tr>
+						<td style="text-align:center;">
+							<p>
+								Tab through to check if you see an outline around the inputs.
+								<br>
+								<span style="color:crimson; font-weight:700;">Red</span> outline: Pseudoclass with type selector
+								<br>
+								<span style="color:blue; font-weight:700;">Blue</span> outline: Pseudoclass with class
+								<br>
+								<br>
+								<b>Expected outcome:</b> <br>
+									- Tabbing through should highlight the inputs, but clicking or tapping a button should not. <br>
+									- Tabbing through should also highlight the whole form. (<span style="color:hotpink; font-weight:700;">pink</span> with type selector, <span style="color:goldenrod;font-weight:700;">gold</span> with class)
+							 </p>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<form class="form" style="text-align:center; padding:20px">
+								<p>Which flavor would you like to order?</p>
+								<label style="display:block; padding:10px 0">Full Name: <input name="firstName" type="text" style="border:1px solid #000; outline:none" /></label>
+								<label style="display:block; padding:10px 0">Flavor:
+										<select name="flavor" style="outline:none">
+										<option>Cherry</option>
+										<option>Green Tea</option>
+										<option>Moose Tracks</option>
+										<option>Mint Chip</option>
+										</select>
+								</label>
+							
+								<button class="button" style="display:block; margin:0 auto; outline:none; margin-top:20px; margin-bottom:10px; padding:10px">:focus-visible</button>
+							</form>
+						</td>
+					</tr>
+
+
+				</table>
+			</td>
+		</tr>
+
+
+	</body>
+
+</html>
